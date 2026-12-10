@@ -1,0 +1,25 @@
+21:51:43 server version on the primary:
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+mysql  Ver 8.0.46-0ubuntu0.24.04.6 for Linux on x86_64 ((Ubuntu))
+8.0.46-0ubuntu0.24.04.6
+
+21:51:58 as app_rw: SELECT COUNT(*) AS items FROM recipes.items
+items
+20593
+
+21:52:15 as app_rw: DROP TABLE recipes.items
+ERROR 1142 (42000) at line 1: DROP command denied to user 'app_rw'@'10.158.16.8' for table 'items'
+
+21:52:30 as app_ro: SELECT COUNT(*) AS items FROM recipes.items
+items
+20593
+
+21:52:47 as app_ro: INSERT INTO recipes.items(title) VALUES ('x')
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_ro'@'10.158.16.8' for table 'items'
+
+log: /home/singirutempest/repo/evidence/db-denied.txt

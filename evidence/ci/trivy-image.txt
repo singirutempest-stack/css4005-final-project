@@ -1,0 +1,856 @@
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-- │   debian   │       170       │    -    │
+│ 8413/recipe-book:e46516a5fc6febddbdbe682b326002882d0ab6c4 (debian 13.8)          │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA             │ python-pkg │        6        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/PyMySQL-1.1.1.dist-info/METADATA               │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/annotated_doc-0.0.7.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/annotated_types-0.8.0.dist-info/METADATA       │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/anyio-4.16.0.dist-info/METADATA                │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/boto3-1.38.0.dist-info/METADATA                │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/botocore-1.38.46.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/certifi-2026.11.20.dist-info/METADATA          │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/cffi-2.1.1.dist-info/METADATA                  │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/charset_normalizer-3.5.3.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA                 │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/clickhouse_connect-0.8.17.dist-info/METADATA   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/cryptography-50.0.2.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/fastapi-0.165.0.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_api_core-2.46.1.dist-info/METADATA      │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_auth-2.63.5.dist-info/METADATA          │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_cloud_core-2.9.1.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_cloud_storage-3.1.0.dist-info/METADATA  │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_crc32c-1.9.1.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/google_resumable_media-2.11.0.dist-info/METAD- │ python-pkg │        0        │    -    │
+│ ATA                                                                              │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/googleapis_common_protos-1.76.0.dist-info/MET- │ python-pkg │        0        │    -    │
+│ ADATA                                                                            │            │                 │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/greenlet-3.5.6.dist-info/METADATA              │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/h11-0.16.0.dist-info/METADATA                  │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/httptools-0.9.0.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/idna-3.21.dist-info/METADATA                   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/jmespath-1.1.0.dist-info/METADATA              │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/lz4-4.4.5.dist-info/METADATA                   │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA                  │ python-pkg │        6        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/prometheus_client-0.21.1.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/proto_plus-1.29.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/protobuf-7.37.0.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/psycopg-3.2.9.dist-info/METADATA               │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/psycopg_binary-3.2.9.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pyasn1-0.6.5.dist-info/METADATA                │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pyasn1_modules-0.4.2.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pycparser-3.12.dist-info/METADATA              │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pydantic-2.11.3.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pydantic_core-2.33.1.dist-info/METADATA        │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/python_dateutil-2.9.0.post0.dist-info/METADATA │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/python_dotenv-1.2.4.dist-info/METADATA         │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/python_multipart-0.0.34.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pytz-2026.6.dist-info/METADATA                 │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/pyyaml-6.0.4.dist-info/METADATA                │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/requests-2.34.2.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/s3transfer-0.12.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/six-1.17.0.dist-info/METADATA                  │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/sqlalchemy-2.0.40.dist-info/METADATA           │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/starlette-1.10.0.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADATA    │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/typing_inspection-0.4.5.dist-info/METADATA     │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/urllib3-2.8.0.dist-info/METADATA               │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/uvicorn-0.34.2.dist-info/METADATA              │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/uvloop-0.24.0.dist-info/METADATA               │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/watchfiles-1.3.0.dist-info/METADATA            │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/websockets-17.4.dist-info/METADATA             │ python-pkg │        0        │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+│ venv/lib/python3.12/site-packages/zstandard-0.26.0.dist-info/METADATA            │ python-pkg │        0        │    -    │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+For OSS Maintainers: VEX Notice
+--------------------------------
+If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+Learn more and start using VEX: https://trivy.dev/docs/v0.70/guide/supply-chain/vex/repo#publishing-vex-documents
+
+To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+
+
+europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book:e46516a5fc6febddbdbe682b326002882d0ab6c4 (debian 13.8)
+======================================================================================================================================================
+Total: 170 (LOW: 68, MEDIUM: 55, HIGH: 47, CRITICAL: 0)
+
+┌─────────────────────────┬─────────────────────┬──────────┬──────────────┬───────────────────────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│         Library         │    Vulnerability    │ Severity │    Status    │         Installed Version         │ Fixed Version │                            Title                             │
+├─────────────────────────┼─────────────────────┼──────────┼──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ apt                     │ CVE-2011-3374       │ LOW      │ affected     │ 3.0.4                             │               │ It was found that apt-key in apt, all versions, do not       │
+│                         │                     │          │              │                                   │               │ correctly...                                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2011-3374                    │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ bash                    │ TEMP-0841856-B18BAF │          │              │ 5.2.37-2+b10                      │               │ [Privilege escalation possible to other user than root]      │
+│                         │                     │          │              │                                   │               │ https://security-tracker.debian.org/tracker/TEMP-0841856-B1- │
+│                         │                     │          │              │                                   │               │ 8BAF                                                         │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ bsdutils                │ CVE-2026-76642      │ HIGH     │              │ 1:2.41.5-0+deb13u1                │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ coreutils               │ CVE-2017-18018      │          │              │ 9.7-3                             │               │ coreutils: race condition vulnerability in chown and chgrp   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2017-18018                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-5278       │          │              │                                   │               │ coreutils: Heap Buffer Under-Read in GNU Coreutils sort via  │
+│                         │                     │          │              │                                   │               │ Key Specification                                            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-5278                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-56391      │          │              │                                   │               │ coreutils: GNU coreutils uniq: Denial of Service and         │
+│                         │                     │          │              │                                   │               │ information disclosure via out-of-bounds...                  │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-56391                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-56392      │          │              │                                   │               │ coreutils: GNU coreutils unexpand: Denial of Service via     │
+│                         │                     │          │              │                                   │               │ crafted tab stop values...                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-56392                   │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ dash                    │ CVE-2026-102473     │          │              │ 0.5.12-12                         │               │ dash: dash: Super-polynomial backtracking in pmatch when     │
+│                         │                     │          │              │                                   │               │ libc fnmatch is disabled                                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-102473                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-102474     │          │              │                                   │               │ dash: dash: Heap out-of-bounds write in conv_escape via      │
+│                         │                     │          │              │                                   │               │ undersized Unicode escape reservation...                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-102474                  │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ diffutils               │ CVE-2026-53910      │          │              │ 1:3.10-4                          │               │ diffutils: heap‑based buffer overflow due to multiple signed │
+│                         │                     │          │              │                                   │               │ integer overflows in line‑mapping...                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-53910                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ dpkg                    │ CVE-2026-91094      │ MEDIUM   │              │ 1.22.22                           │               │ A directory traversal bug was discovered when unpacking 3.0  │
+│                         │                     │          │              │                                   │               │ (quilt) so ......                                            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-91094                   │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ gcc-14-base             │ CVE-2026-102010     │          │              │ 14.2.0-19                         │               │ gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of      │
+│                         │                     │          │              │                                   │               │ Service via use-after-free in binary heap...                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-102010                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114690     │          │              │                                   │               │ gcc: Confirmed out-of-bounds read/write in libstdc++         │
+│                         │                     │          │              │                                   │               │ parallel `std                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114690                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114691     │          │              │                                   │               │ gcc: Integer wrap in `std                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114691                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115455     │          │              │                                   │               │ gcc: Stack overflow in std::bitset on libstdc++              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115455                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-125709     │          │              │                                   │               │ libstdc++: overflow leaves streambuf in inconsistent state   │
+│                         │                     │          │              │                                   │               │ on I/O error.                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-125709                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-95619      │          │              │                                   │               │ gcc: libstdc++ integer overflow in `new` operator            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95619                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115456     │ LOW      │              │                                   │               │ gcc: Out-of-bounds read in std::from_chars                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115456                  │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libacl1                 │ CVE-2026-54369      │ HIGH     │              │ 2.3.2-2+b1                        │               │ acl: Symlink traversal privilege escalation via libacl       │
+│                         │                     │          │              │                                   │               │ functions                                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54369                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-54370      │ MEDIUM   │              │                                   │               │ acl: TOCTOU Symlink Traversal via getfacl/setfacl            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54370                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libapt-pkg7.0           │ CVE-2011-3374       │ LOW      │              │ 3.0.4                             │               │ It was found that apt-key in apt, all versions, do not       │
+│                         │                     │          │              │                                   │               │ correctly...                                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2011-3374                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libattr1                │ CVE-2026-54371      │ MEDIUM   │              │ 1:2.5.2-3                         │               │ attr: attr: Symlink Traversal Privilege Escalation via       │
+│                         │                     │          │              │                                   │               │ getfattr and setfattr                                        │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54371                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libblkid1               │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libbz2-1.0              │ CVE-2026-42250      │ MEDIUM   │              │ 1.0.8-6                           │               │ bzip2: bzip2: Denial of Service in bzip2recover via a        │
+│                         │                     │          │              │                                   │               │ specially crafted file...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-42250                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libc-bin                │ CVE-2010-4756       │ LOW      │              │ 2.41-12+deb13u6                   │               │ glibc: glob implementation can cause excessive CPU and       │
+│                         │                     │          │              │                                   │               │ memory consumption due to...                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2010-4756                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2018-20796      │          │              │                                   │               │ glibc: uncontrolled recursion in function                    │
+│                         │                     │          │              │                                   │               │ check_dst_limits_calc_pos_1 in posix/regexec.c               │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2018-20796                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010022    │          │              │                                   │               │ glibc: stack guard protection bypass                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010022                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010023    │          │              │                                   │               │ glibc: running ldd on malicious ELF leads to code execution  │
+│                         │                     │          │              │                                   │               │ because of...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010023                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010024    │          │              │                                   │               │ glibc: ASLR bypass using cache of thread stack and heap      │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010024                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010025    │          │              │                                   │               │ glibc: information disclosure of heap addresses of           │
+│                         │                     │          │              │                                   │               │ pthread_created thread                                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010025                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-9192       │          │              │                                   │               │ glibc: uncontrolled recursion in function                    │
+│                         │                     │          │              │                                   │               │ check_dst_limits_calc_pos_1 in posix/regexec.c               │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-9192                    │
+├─────────────────────────┼─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libc6                   │ CVE-2010-4756       │          │              │                                   │               │ glibc: glob implementation can cause excessive CPU and       │
+│                         │                     │          │              │                                   │               │ memory consumption due to...                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2010-4756                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2018-20796      │          │              │                                   │               │ glibc: uncontrolled recursion in function                    │
+│                         │                     │          │              │                                   │               │ check_dst_limits_calc_pos_1 in posix/regexec.c               │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2018-20796                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010022    │          │              │                                   │               │ glibc: stack guard protection bypass                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010022                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010023    │          │              │                                   │               │ glibc: running ldd on malicious ELF leads to code execution  │
+│                         │                     │          │              │                                   │               │ because of...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010023                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010024    │          │              │                                   │               │ glibc: ASLR bypass using cache of thread stack and heap      │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010024                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-1010025    │          │              │                                   │               │ glibc: information disclosure of heap addresses of           │
+│                         │                     │          │              │                                   │               │ pthread_created thread                                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-1010025                 │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2019-9192       │          │              │                                   │               │ glibc: uncontrolled recursion in function                    │
+│                         │                     │          │              │                                   │               │ check_dst_limits_calc_pos_1 in posix/regexec.c               │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2019-9192                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libgcc-s1               │ CVE-2026-102010     │ MEDIUM   │              │ 14.2.0-19                         │               │ gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of      │
+│                         │                     │          │              │                                   │               │ Service via use-after-free in binary heap...                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-102010                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114690     │          │              │                                   │               │ gcc: Confirmed out-of-bounds read/write in libstdc++         │
+│                         │                     │          │              │                                   │               │ parallel `std                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114690                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114691     │          │              │                                   │               │ gcc: Integer wrap in `std                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114691                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115455     │          │              │                                   │               │ gcc: Stack overflow in std::bitset on libstdc++              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115455                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-125709     │          │              │                                   │               │ libstdc++: overflow leaves streambuf in inconsistent state   │
+│                         │                     │          │              │                                   │               │ on I/O error.                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-125709                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-95619      │          │              │                                   │               │ gcc: libstdc++ integer overflow in `new` operator            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95619                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115456     │ LOW      │              │                                   │               │ gcc: Out-of-bounds read in std::from_chars                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115456                  │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ liblastlog2-2           │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libmount1               │ CVE-2026-76642      │ HIGH     │              │                                   │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libncursesw6            │ CVE-2025-69720      │ HIGH     │              │ 6.5+20250216-2                    │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                     │          │              │                                   │               │ arbitrary code execution.                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-6141       │ LOW      │              │                                   │               │ gnu-ncurses: ncurses Stack Buffer Overflow                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-6141                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libpam-modules          │ CVE-2026-54411      │ MEDIUM   │              │ 1.7.0-5                           │               │ linux-pam: Plaintext password recovery via timing            │
+│                         │                     │          │              │                                   │               │ discrepancy in pam_userdb module                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54411                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-137898     │ LOW      │              │                                   │               │ pam: Linux-PAM pam_econf local privilege escalation via      │
+│                         │                     │          │              │                                   │               │ relative "(null)" config directory from...                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-137898                  │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libpam-modules-bin      │ CVE-2026-54411      │ MEDIUM   │              │                                   │               │ linux-pam: Plaintext password recovery via timing            │
+│                         │                     │          │              │                                   │               │ discrepancy in pam_userdb module                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54411                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-137898     │ LOW      │              │                                   │               │ pam: Linux-PAM pam_econf local privilege escalation via      │
+│                         │                     │          │              │                                   │               │ relative "(null)" config directory from...                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-137898                  │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libpam-runtime          │ CVE-2026-54411      │ MEDIUM   │              │                                   │               │ linux-pam: Plaintext password recovery via timing            │
+│                         │                     │          │              │                                   │               │ discrepancy in pam_userdb module                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54411                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-137898     │ LOW      │              │                                   │               │ pam: Linux-PAM pam_econf local privilege escalation via      │
+│                         │                     │          │              │                                   │               │ relative "(null)" config directory from...                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-137898                  │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libpam0g                │ CVE-2026-54411      │ MEDIUM   │              │                                   │               │ linux-pam: Plaintext password recovery via timing            │
+│                         │                     │          │              │                                   │               │ discrepancy in pam_userdb module                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-54411                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-137898     │ LOW      │              │                                   │               │ pam: Linux-PAM pam_econf local privilege escalation via      │
+│                         │                     │          │              │                                   │               │ relative "(null)" config directory from...                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-137898                  │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libsmartcols1           │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libsqlite3-0            │ CVE-2026-119373     │ HIGH     │              │ 3.46.1-7+deb13u2                  │               │ sqlite: sqlite: Denial of service via heap-based buffer      │
+│                         │                     │          │              │                                   │               │ overflow in FTS5                                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119373                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119374     │          │              │                                   │               │ sqlite: sqlite: Arbitrary code execution via corrupted FTS5  │
+│                         │                     │          │              │                                   │               │ index                                                        │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119374                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119379     │          │              │                                   │               │ sqlite: sqlite: Arbitrary code execution via crafted session │
+│                         │                     │          │              │                                   │               │ changesets                                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119379                  │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119371     │ MEDIUM   │              │                                   │               │ sqlite: sqlite: Denial of Service via stack exhaustion from  │
+│                         │                     │          │              │                                   │               │ deeply nested Common...                                      │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119371                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119372     │          │              │                                   │               │ sqlite: sqlite: Denial of Service via use-after-free in      │
+│                         │                     │          │              │                                   │               │ full-text search                                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119372                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119375     │          │              │                                   │               │ sqlite: sqlite: Information disclosure via undersized WAL    │
+│                         │                     │          │              │                                   │               │ page size                                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119375                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119376     │          │              │                                   │               │ sqlite: sqlite: Denial of Service via stack exhaustion from  │
+│                         │                     │          │              │                                   │               │ chained COLLATE operators...                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119376                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119378     │          │              │                                   │               │ sqlite: sqlite: Denial of Service via use-after-free in      │
+│                         │                     │          │              │                                   │               │ R-Tree extension                                             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119378                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119591     │          │              │                                   │               │ sqlite: sqlite: Denial of Service via stack exhaustion in    │
+│                         │                     │          │              │                                   │               │ countOfViewOptimization()                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119591                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-145576     │          │              │                                   │               │ SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read │
+│                         │                     │          │              │                                   │               │ vulnerabi ...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-145576                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-50812      │          │              │                                   │               │ sqlite: SQLite: Denial of Service via malformed changeset in │
+│                         │                     │          │              │                                   │               │ Session Extension                                            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-50812                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-50813      │          │              │                                   │               │ sqlite: SQLite: Information disclosure via Session Extension │
+│                         │                     │          │              │                                   │               │ changeset merge path                                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-50813                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2021-45346      │ LOW      │              │                                   │               │ sqlite: crafted SQL query allows a malicious user to obtain  │
+│                         │                     │          │              │                                   │               │ sensitive information...                                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2021-45346                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-70873      │          │              │                                   │               │ sqlite: SQLite: Information Disclosure via Crafted ZIP File  │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-70873                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119377     │          │              │                                   │               │ sqlite: sqlite: Authorization bypass via USING clause in     │
+│                         │                     │          │              │                                   │               │ JOIN queries                                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-119377                  │
+├─────────────────────────┼─────────────────────┼──────────┼──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3t64              │ CVE-2026-95690      │ MEDIUM   │ fix_deferred │ 3.5.10-1~deb13u1                  │               │ openssl: openssl: Denial of service via crafted              │
+│                         │                     │          │              │                                   │               │ out-of-sequence DTLS handshake fragments                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95690                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-121481     │ LOW      │              │                                   │               │ openssl: openssl: Out-of-bounds write via integer overflow   │
+│                         │                     │          │              │                                   │               │ in EVP_EncodeBlock()                                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-121481                  │
+├─────────────────────────┼─────────────────────┼──────────┼──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libstdc++6              │ CVE-2026-102010     │ MEDIUM   │ affected     │ 14.2.0-19                         │               │ gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of      │
+│                         │                     │          │              │                                   │               │ Service via use-after-free in binary heap...                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-102010                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114690     │          │              │                                   │               │ gcc: Confirmed out-of-bounds read/write in libstdc++         │
+│                         │                     │          │              │                                   │               │ parallel `std                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114690                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-114691     │          │              │                                   │               │ gcc: Integer wrap in `std                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-114691                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115455     │          │              │                                   │               │ gcc: Stack overflow in std::bitset on libstdc++              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115455                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-125709     │          │              │                                   │               │ libstdc++: overflow leaves streambuf in inconsistent state   │
+│                         │                     │          │              │                                   │               │ on I/O error.                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-125709                  │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-95619      │          │              │                                   │               │ gcc: libstdc++ integer overflow in `new` operator            │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95619                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-115456     │ LOW      │              │                                   │               │ gcc: Out-of-bounds read in std::from_chars                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-115456                  │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libsystemd0             │ CVE-2026-16742      │ HIGH     │              │ 257.13-1~deb13u1                  │               │ systemd: systemd-homed: Local privilege escalation via       │
+│                         │                     │          │              │                                   │               │ missing home-record signature verification                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-16742                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-15059      │ MEDIUM   │              │                                   │               │ systemd: systemd-oomd: Unprivileged users can terminate      │
+│                         │                     │          │              │                                   │               │ arbitrary processes via IPC API                              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-15059                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2013-4392       │ LOW      │              │                                   │               │ systemd: TOCTOU race condition when updating file            │
+│                         │                     │          │              │                                   │               │ permissions and SELinux security contexts...                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2013-4392                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31437      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ modify a...                                                  │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31437                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31438      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ truncate a...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31438                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31439      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ modify the...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31439                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libtinfo6               │ CVE-2025-69720      │ HIGH     │              │ 6.5+20250216-2                    │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                     │          │              │                                   │               │ arbitrary code execution.                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-6141       │ LOW      │              │                                   │               │ gnu-ncurses: ncurses Stack Buffer Overflow                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-6141                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libudev1                │ CVE-2026-16742      │ HIGH     │              │ 257.13-1~deb13u1                  │               │ systemd: systemd-homed: Local privilege escalation via       │
+│                         │                     │          │              │                                   │               │ missing home-record signature verification                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-16742                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-15059      │ MEDIUM   │              │                                   │               │ systemd: systemd-oomd: Unprivileged users can terminate      │
+│                         │                     │          │              │                                   │               │ arbitrary processes via IPC API                              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-15059                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2013-4392       │ LOW      │              │                                   │               │ systemd: TOCTOU race condition when updating file            │
+│                         │                     │          │              │                                   │               │ permissions and SELinux security contexts...                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2013-4392                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31437      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ modify a...                                                  │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31437                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31438      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ truncate a...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31438                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2023-31439      │          │              │                                   │               │ An issue was discovered in systemd 253. An attacker can      │
+│                         │                     │          │              │                                   │               │ modify the...                                                │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2023-31439                   │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid1                │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ login                   │ CVE-2026-76642      │ HIGH     │              │ 1:4.16.0-2+really2.41.5-0+deb13u1 │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ login.defs              │ CVE-2007-5686       │          │              │ 1:4.17.4-2+deb13u1                │               │ initscripts in rPath Linux 1 sets insecure permissions for   │
+│                         │                     │          │              │                                   │               │ the /var/lo ......                                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2007-5686                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2024-56433      │          │              │                                   │               │ shadow-utils: Default subordinate ID configuration in        │
+│                         │                     │          │              │                                   │               │ /etc/login.defs could lead to compromise                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ TEMP-0628843-DBAD28 │          │              │                                   │               │ [more related to CVE-2005-4890]                              │
+│                         │                     │          │              │                                   │               │ https://security-tracker.debian.org/tracker/TEMP-0628843-DB- │
+│                         │                     │          │              │                                   │               │ AD28                                                         │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ mount                   │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ ncurses-base            │ CVE-2025-69720      │ HIGH     │              │ 6.5+20250216-2                    │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                     │          │              │                                   │               │ arbitrary code execution.                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-6141       │ LOW      │              │                                   │               │ gnu-ncurses: ncurses Stack Buffer Overflow                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-6141                    │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ ncurses-bin             │ CVE-2025-69720      │ HIGH     │              │                                   │               │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                     │          │              │                                   │               │ arbitrary code execution.                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2025-6141       │ LOW      │              │                                   │               │ gnu-ncurses: ncurses Stack Buffer Overflow                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2025-6141                    │
+├─────────────────────────┼─────────────────────┼──────────┼──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ openssl                 │ CVE-2026-95690      │ MEDIUM   │ fix_deferred │ 3.5.10-1~deb13u1                  │               │ openssl: openssl: Denial of service via crafted              │
+│                         │                     │          │              │                                   │               │ out-of-sequence DTLS handshake fragments                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95690                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-121481     │ LOW      │              │                                   │               │ openssl: openssl: Out-of-bounds write via integer overflow   │
+│                         │                     │          │              │                                   │               │ in EVP_EncodeBlock()                                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-121481                  │
+├─────────────────────────┼─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ openssl-provider-legacy │ CVE-2026-95690      │ MEDIUM   │              │                                   │               │ openssl: openssl: Denial of service via crafted              │
+│                         │                     │          │              │                                   │               │ out-of-sequence DTLS handshake fragments                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-95690                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-121481     │ LOW      │              │                                   │               │ openssl: openssl: Out-of-bounds write via integer overflow   │
+│                         │                     │          │              │                                   │               │ in EVP_EncodeBlock()                                         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-121481                  │
+├─────────────────────────┼─────────────────────┤          ├──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ passwd                  │ CVE-2007-5686       │          │ affected     │ 1:4.17.4-2+deb13u1                │               │ initscripts in rPath Linux 1 sets insecure permissions for   │
+│                         │                     │          │              │                                   │               │ the /var/lo ......                                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2007-5686                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2024-56433      │          │              │                                   │               │ shadow-utils: Default subordinate ID configuration in        │
+│                         │                     │          │              │                                   │               │ /etc/login.defs could lead to compromise                     │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ TEMP-0628843-DBAD28 │          │              │                                   │               │ [more related to CVE-2005-4890]                              │
+│                         │                     │          │              │                                   │               │ https://security-tracker.debian.org/tracker/TEMP-0628843-DB- │
+│                         │                     │          │              │                                   │               │ AD28                                                         │
+├─────────────────────────┼─────────────────────┼──────────┼──────────────┼───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ perl-base               │ CVE-2026-9538       │ HIGH     │ fix_deferred │ 5.40.1-6+deb13u1                  │               │ perl-Archive-Tar: perl-Archive-Tar: Denial of Service via    │
+│                         │                     │          │              │                                   │               │ crafted tar header with large entry...                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-9538                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-15534      │ MEDIUM   │              │                                   │               │ perl: Perl: Arbitrary code execution via out-of-bounds       │
+│                         │                     │          │              │                                   │               │ memory access in regular expression...                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-15534                   │
+│                         ├─────────────────────┤          ├──────────────┤                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-40558      │          │ affected     │                                   │               │ Net::FTP versions before 3.17 for Perl connect the passive   │
+│                         │                     │          │              │                                   │               │ data channe ......                                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-40558                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-82560      │          │              │                                   │               │ Pod::Text versions before 6.1.1 for Perl allow CPU and       │
+│                         │                     │          │              │                                   │               │ memory exhausti ......                                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-82560                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2011-4116       │ LOW      │              │                                   │               │ perl: File:: Temp insecure temporary file handling           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2011-4116                    │
+├─────────────────────────┼─────────────────────┤          │              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ sysvinit-utils          │ TEMP-0517018-A83CE6 │          │              │ 3.14-4                            │               │ [sysvinit: no-root option in expert installer exposes        │
+│                         │                     │          │              │                                   │               │ locally exploitable security flaw]                           │
+│                         │                     │          │              │                                   │               │ https://security-tracker.debian.org/tracker/TEMP-0517018-A8- │
+│                         │                     │          │              │                                   │               │ 3CE6                                                         │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ tar                     │ CVE-2026-18477      │ MEDIUM   │              │ 1.35+dfsg-3.1                     │               │ tar: tar: TOCTOU in incremental dumpdir 'X' rename handling  │
+│                         │                     │          │              │                                   │               │ allows restore path...                                       │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-18477                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-18508      │          │              │                                   │               │ tar: tar: --one-top-level hardlink targets not confined to   │
+│                         │                     │          │              │                                   │               │ top-level directory enabling arbitrary...                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-18508                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-5704       │          │              │                                   │               │ tar: tar: Hidden file injection via crafted archives         │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-5704                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2005-2541       │ LOW      │              │                                   │               │ tar: does not properly warn the user when extracting setuid  │
+│                         │                     │          │              │                                   │               │ or setgid...                                                 │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2005-2541                    │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ TEMP-0290435-0B57B5 │          │              │                                   │               │ [tar's rmt command may have undesired side effects]          │
+│                         │                     │          │              │                                   │               │ https://security-tracker.debian.org/tracker/TEMP-0290435-0B- │
+│                         │                     │          │              │                                   │               │ 57B5                                                         │
+├─────────────────────────┼─────────────────────┼──────────┤              ├───────────────────────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ util-linux              │ CVE-2026-76642      │ HIGH     │              │ 2.41.5-0+deb13u1                  │               │ util-linux: util-linux: failed external mount helper still   │
+│                         │                     │          │              │                                   │               │ runs privileged X-mount post-hooks                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408      │          │              │                                   │               │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                     │          │              │                                   │               │ cgroup migration authority                                   │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409      │          │              │                                   │               │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                     │          │              │                                   │               │ resolution can escape via intermediate symlinks              │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────────┤          │              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410      │          │              │                                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                     │          │              │                                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-3184       │ MEDIUM   │              │                                   │               │ util-linux: util-linux: Access control bypass due to         │
+│                         │                     │          │              │                                   │               │ improper hostname canonicalization                           │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2026-3184                    │
+│                         ├─────────────────────┼──────────┤              │                                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2022-0563       │ LOW      │              │                                   │               │ util-linux: partial disclosure of arbitrary files in chfn    │
+│                         │                     │          │              │                                   │               │ and chsh when compiled...                                    │
+│                         │                     │          │              │                                   │               │ https://avd.aquasec.com/nvd/cve-2022-0563                    │
+└─────────────────────────┴─────────────────────┴──────────┴──────────────┴───────────────────────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+Python (python-pkg)
+===================
+Total: 12 (LOW: 2, MEDIUM: 10, HIGH: 0, CRITICAL: 0)
+
+┌────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│    Library     │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ pip (METADATA) │ CVE-2025-8869  │ MEDIUM   │ fixed  │ 25.0.1            │ 25.3          │ pip: pip missing checks on symbolic link extraction          │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-8869                    │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-13346 │          │        │                   │ 26.2.0        │ pip: pip: Arbitrary file installation via malicious package  │
+│                │                │          │        │                   │               │ indexes                                                      │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-13346                   │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-3219  │          │        │                   │ 26.1          │ pip: pip: Incorrect file installation due to improper        │
+│                │                │          │        │                   │               │ archive handling                                             │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-3219                    │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-6357  │          │        │                   │               │ pip: pip: Arbitrary code execution or information disclosure │
+│                │                │          │        │                   │               │ via malicious wheel package...                               │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-6357                    │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-8643  │          │        │                   │ 26.1.2        │ python-pip: Path traversal via malicious entry point name in │
+│                │                │          │        │                   │               │ pip wheel installation...                                    │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-8643                    │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                ├────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                │ CVE-2026-1703  │ LOW      │        │                   │ 26.0          │ pip: pip: Information disclosure via path traversal when     │
+│                │                │          │        │                   │               │ installing crafted wheel archives...                         │
+│                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-1703                    │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+│                │                │          │        │                   │               │                                                              │
+└────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘

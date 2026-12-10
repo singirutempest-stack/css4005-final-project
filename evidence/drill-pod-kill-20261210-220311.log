@@ -1,0 +1,54 @@
+22:03:26 before:
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                                  NOMINATED NODE   READINESS GATES
+recipe-book-7cdc64ddcd-6gjdg   1/1     Running   0          20m   10.42.1.18   ci-daulet-tokhtarov-8413-agent-nbjt   <none>           <none>
+recipe-book-7cdc64ddcd-zxtm9   1/1     Running   0          20m   10.42.1.17   ci-daulet-tokhtarov-8413-agent-nbjt   <none>           <none>
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+22:03:51 deleting recipe-book-7cdc64ddcd-6gjdg
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+pod "recipe-book-7cdc64ddcd-6gjdg" deleted
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+22:04:37 replacement ready after about 46 s (includes ~4 s of IAP ssh per check)
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                                  NOMINATED NODE   READINESS GATES
+recipe-book-7cdc64ddcd-qdsxp   1/1     Running   0          47s   10.42.4.5    ci-daulet-tokhtarov-8413-agent-bz3q   <none>           <none>
+recipe-book-7cdc64ddcd-zxtm9   1/1     Running   0          22m   10.42.1.17   ci-daulet-tokhtarov-8413-agent-nbjt   <none>           <none>
+probe: total=117 ok=117 failed=0 longest_outage=0s log=/home/singirutempest/repo/evidence/probe-20261210-220344.log
+log: /home/singirutempest/repo/evidence/drill-pod-kill-20261210-220311.log

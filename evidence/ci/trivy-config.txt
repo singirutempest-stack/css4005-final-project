@@ -1,0 +1,1043 @@
+
+Report Summary
+
+┌────────────────────────────────┬────────────┬───────────────────┐
+│             Target             │    Type    │ Misconfigurations │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ Dockerfile                     │ dockerfile │         0         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ infra                          │ terraform  │         0         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/cluster/main.tf  │ terraform  │         1         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/database/main.tf │ terraform  │         8         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/network/main.tf  │ terraform  │         2         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ infra/modules/storage/main.tf  │ terraform  │         1         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/app/app.yaml               │ kubernetes │         3         │
+├────────────────────────────────┼────────────┼───────────────────┤
+│ k8s/monitoring/monitoring.yaml │ kubernetes │        32         │
+└────────────────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+infra/modules/cluster/main.tf (terraform)
+=========================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/cluster/main.tf:36-42
+   via infra/modules/cluster/main.tf:29-73 (google_compute_instance.server)
+    via infra/main.tf:73-92 (module.cluster)
+────────────────────────────────────────
+  29   resource "google_compute_instance" "server" {
+  ..   
+  36 ┌   boot_disk {
+  37 │     initialize_params {
+  38 │       image = local.image
+  39 │       size  = 20
+  40 │       type  = "pd-balanced"
+  41 │     }
+  42 └   }
+  ..   
+────────────────────────────────────────
+
+
+
+infra/modules/database/main.tf (terraform)
+==========================================
+Tests: 8 (SUCCESSES: 0, FAILURES: 8)
+Failures: 8 (LOW: 8, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:138-144
+   via infra/modules/database/main.tf:130-196 (google_compute_instance.mysql["primary"])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 130   resource "google_compute_instance" "mysql" {
+ ...   
+ 138 ┌   boot_disk {
+ 139 │     initialize_params {
+ 140 │       image = local.image
+ 141 │       size  = 20
+ 142 │       type  = "pd-balanced"
+ 143 │     }
+ 144 └   }
+ ...   
+────────────────────────────────────────
+
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:138-144
+   via infra/modules/database/main.tf:130-196 (google_compute_instance.mysql["replica"])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 130   resource "google_compute_instance" "mysql" {
+ ...   
+ 138 ┌   boot_disk {
+ 139 │     initialize_params {
+ 140 │       image = local.image
+ 141 │       size  = 20
+ 142 │       type  = "pd-balanced"
+ 143 │     }
+ 144 └   }
+ ...   
+────────────────────────────────────────
+
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:146-149
+   via infra/modules/database/main.tf:130-196 (google_compute_instance.mysql["primary"])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 130   resource "google_compute_instance" "mysql" {
+ ...   
+ 146 ┌   attached_disk {
+ 147 │     source      = google_compute_disk.mysql_data[each.key].id
+ 148 │     device_name = "data"
+ 149 └   }
+ ...   
+ 196   }
+────────────────────────────────────────
+
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:146-149
+   via infra/modules/database/main.tf:130-196 (google_compute_instance.mysql["replica"])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 130   resource "google_compute_instance" "mysql" {
+ ...   
+ 146 ┌   attached_disk {
+ 147 │     source      = google_compute_disk.mysql_data[each.key].id
+ 148 │     device_name = "data"
+ 149 └   }
+ ...   
+ 196   }
+────────────────────────────────────────
+
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:222-228
+   via infra/modules/database/main.tf:214-262 (google_compute_instance.clickhouse[0])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 214   resource "google_compute_instance" "clickhouse" {
+ ...   
+ 222 ┌   boot_disk {
+ 223 │     initialize_params {
+ 224 │       image = local.image
+ 225 │       size  = 20
+ 226 │       type  = "pd-balanced"
+ 227 │     }
+ 228 └   }
+ ...   
+────────────────────────────────────────
+
+
+GCP-0033 (LOW): Instance disk encryption does not use a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0033
+────────────────────────────────────────
+ infra/modules/database/main.tf:230-233
+   via infra/modules/database/main.tf:214-262 (google_compute_instance.clickhouse[0])
+    via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 214   resource "google_compute_instance" "clickhouse" {
+ ...   
+ 230 ┌   attached_disk {
+ 231 │     source      = google_compute_disk.clickhouse_data[0].id
+ 232 │     device_name = "data"
+ 233 └   }
+ ...   
+ 262   }
+────────────────────────────────────────
+
+
+GCP-0034 (LOW): Disk is not encrypted with a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0034
+────────────────────────────────────────
+ infra/modules/database/main.tf:115-121
+   via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 115 ┌ resource "google_compute_disk" "mysql_data" {
+ 116 │   for_each = local.mysql
+ 117 │   name     = "${var.prefix}-mysql-${each.key}-data"
+ 118 │   zone     = each.value.zone
+ 119 │   type     = "pd-balanced"
+ 120 │   size     = 20
+ 121 └ }
+────────────────────────────────────────
+
+
+GCP-0034 (LOW): Disk is not encrypted with a customer managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0034
+────────────────────────────────────────
+ infra/modules/database/main.tf:199-205
+   via infra/main.tf:48-71 (module.database)
+────────────────────────────────────────
+ 199 ┌ resource "google_compute_disk" "clickhouse_data" {
+ 200 │   count = var.clickhouse_required ? 1 : 0
+ 201 │   name  = "${var.prefix}-clickhouse-data"
+ 202 │   zone  = var.zones[0]
+ 203 │   type  = "pd-balanced"
+ 204 │   size  = 10
+ 205 └ }
+────────────────────────────────────────
+
+
+
+infra/modules/network/main.tf (terraform)
+=========================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (LOW: 1, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+GCP-0029 (LOW): Subnetwork does not have VPC flow logs enabled.
+════════════════════════════════════════
+VPC flow logs record information about all traffic, which is a vital tool in reviewing anomalous traffic.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0029
+────────────────────────────────────────
+ infra/modules/network/main.tf:23-39
+   via infra/main.tf:12-20 (module.network)
+────────────────────────────────────────
+  23 ┌ resource "google_compute_subnetwork" "this" {
+  24 │   for_each                 = var.subnets
+  25 │   name                     = "${var.prefix}-${each.key}"
+  26 │   region                   = var.region
+  27 │   network                  = google_compute_network.vpc.id
+  28 │   ip_cidr_range            = each.value
+  29 │   private_ip_google_access = true
+  30 │ 
+  31 └   dynamic "log_config" {
+  ..   
+────────────────────────────────────────
+
+
+GCP-0076 (MEDIUM): Subnetwork does not have flow logs enabled.
+════════════════════════════════════════
+Flow logs for subnets should be enabled to capture network traffic details for security analysis.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0076
+────────────────────────────────────────
+ infra/modules/network/main.tf:23-39
+   via infra/main.tf:12-20 (module.network)
+────────────────────────────────────────
+  23 ┌ resource "google_compute_subnetwork" "this" {
+  24 │   for_each                 = var.subnets
+  25 │   name                     = "${var.prefix}-${each.key}"
+  26 │   region                   = var.region
+  27 │   network                  = google_compute_network.vpc.id
+  28 │   ip_cidr_range            = each.value
+  29 │   private_ip_google_access = true
+  30 │ 
+  31 └   dynamic "log_config" {
+  ..   
+────────────────────────────────────────
+
+
+
+infra/modules/storage/main.tf (terraform)
+=========================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+GCP-0066 (LOW): Storage bucket encryption does not use a customer-managed key.
+════════════════════════════════════════
+Using unmanaged keys makes rotation and general management difficult.
+
+
+See https://avd.aquasec.com/misconfig/gcp-0066
+────────────────────────────────────────
+ infra/modules/storage/main.tf:7-53
+   via infra/main.tf:22-27 (module.storage)
+────────────────────────────────────────
+   7 ┌ resource "google_storage_bucket" "files" {
+   8 │   name                        = "${var.prefix}-files"
+   9 │   location                    = var.region
+  10 │   storage_class               = "STANDARD"
+  11 │   uniform_bucket_level_access = true
+  12 │   public_access_prevention    = "enforced"
+  13 │   force_destroy               = true # teardown proof must leave nothing behind
+  14 │ 
+  15 └   versioning {
+  ..   
+────────────────────────────────────────
+
+
+
+k8s/app/app.yaml (kubernetes)
+=============================
+Tests: 118 (SUCCESSES: 115, FAILURES: 3)
+Failures: 3 (LOW: 0, MEDIUM: 2, HIGH: 1, CRITICAL: 0)
+
+KSV-0013 (MEDIUM): Container 'app' of Deployment 'recipe-book' should specify an image tag
+════════════════════════════════════════
+It is best to avoid using the ':latest' image tag when deploying containers in production. Doing so makes it hard to track which version of the image is running, and hard to roll back the version.
+
+See https://avd.aquasec.com/misconfig/ksv-0013
+────────────────────────────────────────
+ k8s/app/app.yaml:77-123
+────────────────────────────────────────
+  77 ┌             matchLabels: { app: recipe-book }
+  78 │       containers:
+  79 │         - name: app
+  80 │           image: __IMAGE__
+  81 │           ports:
+  82 │             - name: http
+  83 │               containerPort: 8000
+  84 │           envFrom:
+  85 └             - configMapRef:
+  ..   
+────────────────────────────────────────
+
+
+KSV-01010 (MEDIUM): ConfigMap 'recipe-book-config' in 'recipe' namespace stores sensitive contents in key(s) or value(s) '{"LOG_LEVEL", "SIGNED_URL_TTL"}'
+════════════════════════════════════════
+Storing sensitive content such as usernames and email addresses in configMaps is unsafe
+
+See https://avd.aquasec.com/misconfig/ksv-01010
+────────────────────────────────────────
+ k8s/app/app.yaml:8
+────────────────────────────────────────
+   8 [     pod-security.kubernetes.io/enforce: restricted
+────────────────────────────────────────
+
+
+KSV-0109 (HIGH): ConfigMap 'recipe-book-config' in 'recipe' namespace stores secrets in key(s) or value(s) '{"PASSWORD_MIN_LENGTH", "PASSWORD_REQUIRE_SYMBOL"}'
+════════════════════════════════════════
+Storing secrets in configMaps is unsafe
+
+See https://avd.aquasec.com/misconfig/ksv-0109
+────────────────────────────────────────
+ k8s/app/app.yaml:8
+────────────────────────────────────────
+   8 [     pod-security.kubernetes.io/enforce: restricted
+────────────────────────────────────────
+
+
+
+k8s/monitoring/monitoring.yaml (kubernetes)
+===========================================
+Tests: 147 (SUCCESSES: 115, FAILURES: 32)
+Failures: 32 (LOW: 19, MEDIUM: 9, HIGH: 4, CRITICAL: 0)
+
+KSV-0001 (MEDIUM): Container 'grafana' of Deployment 'grafana' should set 'securityContext.allowPrivilegeEscalation' to false
+════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0001 (MEDIUM): Container 'ksm' of Deployment 'kube-state-metrics' should set 'securityContext.allowPrivilegeEscalation' to false
+════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0001 (MEDIUM): Container 'prometheus' of Deployment 'prometheus' should set 'securityContext.allowPrivilegeEscalation' to false
+════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'grafana' of Deployment 'grafana' should add 'ALL' to 'securityContext.capabilities.drop'
+════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'ksm' of Deployment 'kube-state-metrics' should add 'ALL' to 'securityContext.capabilities.drop'
+════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'prometheus' of Deployment 'prometheus' should add 'ALL' to 'securityContext.capabilities.drop'
+════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'grafana' of 'deployment' 'grafana' in 'monitoring' namespace should set securityContext.capabilities.drop
+════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'ksm' of 'deployment' 'kube-state-metrics' in 'monitoring' namespace should set securityContext.capabilities.drop
+════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'prometheus' of 'deployment' 'prometheus' in 'monitoring' namespace should set securityContext.capabilities.drop
+════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'grafana' of Deployment 'grafana' should set 'resources.limits.cpu'
+════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'ksm' of Deployment 'kube-state-metrics' should set 'resources.limits.cpu'
+════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'prometheus' of Deployment 'prometheus' should set 'resources.limits.cpu'
+════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'grafana' of Deployment 'grafana' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'ksm' of Deployment 'kube-state-metrics' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'prometheus' of Deployment 'prometheus' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0020 (LOW): Container 'grafana' of Deployment 'grafana' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'grafana' of Deployment 'grafana' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'ksm' of Deployment 'kube-state-metrics' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'prometheus' of Deployment 'prometheus' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0047 (HIGH): Role permits privilege escalation from node proxy
+════════════════════════════════════════
+Check whether role permits privilege escalation from node proxy
+
+See https://avd.aquasec.com/misconfig/ksv-0047
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:15-17
+────────────────────────────────────────
+  15 ┌ metadata: { name: prometheus }
+  16 │ rules:
+  17 └   - apiGroups: [""]
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "grafana" of deployment "grafana" in "monitoring" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "ksm" of deployment "kube-state-metrics" in "monitoring" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "prometheus" of deployment "prometheus" in "monitoring" namespace should specify a seccomp profile
+════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container grafana in deployment grafana (namespace: monitoring) uses an image from an untrusted registry.
+════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:188-201
+────────────────────────────────────────
+ 188 ┌           path: /var/lib/grafana/dashboards
+ 189 │ ---
+ 190 │ apiVersion: apps/v1
+ 191 │ kind: Deployment
+ 192 │ metadata: { name: grafana, namespace: monitoring }
+ 193 │ spec:
+ 194 │   replicas: 1
+ 195 │   selector: { matchLabels: { app: grafana } }
+ 196 └   template:
+ ...   
+────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container ksm in deployment kube-state-metrics (namespace: monitoring) uses an image from an untrusted registry.
+════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:140-149
+────────────────────────────────────────
+ 140 ┌ metadata: { name: kube-state-metrics, namespace: monitoring }
+ 141 │ spec:
+ 142 │   replicas: 1
+ 143 │   selector: { matchLabels: { app: kube-state-metrics } }
+ 144 │   template:
+ 145 │     metadata: { labels: { app: kube-state-metrics } }
+ 146 │     spec:
+ 147 │       serviceAccountName: kube-state-metrics
+ 148 │       securityContext: { runAsNonRoot: true, runAsUser: 65534 }
+ 149 └       containers:
+────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container prometheus in deployment prometheus (namespace: monitoring) uses an image from an untrusted registry.
+════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────
+ k8s/monitoring/monitoring.yaml:77-86
+────────────────────────────────────────
+  77 ┌     metadata: { labels: { app: prometheus } }
+  78 │     spec:
+  79 │       serviceAccountName: prometheus
+  80 │       securityContext: { runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534 }
+  81 │       containers:
+  82 │         - name: prometheus
+  83 │           image: prom/prometheus:v2.55.1
+  84 │           args: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=3d", "--storage.tsdb.path=/prometheus"]
+  85 │           ports: [{ containerPort: 9090 }]
+  86 └           resources:
+────────────────────────────────────────
+
+

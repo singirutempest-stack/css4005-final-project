@@ -179,3 +179,27 @@ ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 8m32s   v1.
 ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 63m     v1.31.14+k3s1
 ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 62m     v1.31.14+k3s1
 ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   63m     v1.31.14+k3s1
+21:40:22
+recipe-book   Deployment/recipe-book   cpu: 4%/60%   2     8     8     54m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 8m57s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 63m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 63m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   63m     v1.31.14+k3s1
+21:40:47
+recipe-book   Deployment/recipe-book   cpu: 4%/60%   2     8     8     55m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 9m23s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 63m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 63m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   64m     v1.31.14+k3s1
+21:41:13
+recipe-book   Deployment/recipe-book   cpu: 4%/60%   2     8     8     55m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 9m48s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 64m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 64m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   64m     v1.31.14+k3s1
+21:41:38
+recipe-book   Deployment/recipe-book   cpu: 4%/60%   2     8     8     56m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 10m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 64m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 64m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   65m   v1.31.14+k3s1

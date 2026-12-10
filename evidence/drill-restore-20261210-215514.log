@@ -1,0 +1,29 @@
+21:55:14 backups in the bucket (newest last):
+       881  2026-12-10T21:13:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T211301Z.sql.gz
+    144561  2026-12-10T21:54:40Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T215438Z.sql.gz
+TOTAL: 2 objects, 145442 bytes (142.03kiB)
+21:55:22 restoring gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T215438Z.sql.gz into recipes_restore on ci-daulet-tokhtarov-8413-mysql-replica
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+rows restored	20593
+rows live	20593
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+
+== RESULT: restore took 14 s (RTO target 1800 s), backup age:
+    144561  2026-12-10T21:54:40Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T215438Z.sql.gz
+log: /home/singirutempest/repo/evidence/drill-restore-20261210-215514.log
