@@ -42,12 +42,12 @@ fi
 
 # ---------- 3. secrets -> files, 0400, readable by root only ----------
 install -d -m 0700 -o root -g root "$SECRETS_DIR"
-fetch() { # fetch <secret> <file>
+fetch() ( # fetch <secret> <file>; subshell keeps umask 077 local
   umask 077
   $GCLOUD secrets versions access latest --secret="$1" > "$SECRETS_DIR/$2.tmp"
   mv "$SECRETS_DIR/$2.tmp" "$SECRETS_DIR/$2"
   chmod 0400 "$SECRETS_DIR/$2"
-}
+)
 fetch "${secret_admin}"   admin
 fetch "${secret_app_rw}"  app_rw
 fetch "${secret_app_ro}"  app_ro
