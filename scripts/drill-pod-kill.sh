@@ -16,9 +16,9 @@ POD=$(kc -n recipe get pods -l app=recipe-book --no-headers -o custom-columns=N:
 echo "$(ts) deleting $POD"
 T0=$(date +%s)
 kc -n recipe delete pod "$POD" --wait=false
-WANT=$(kc -n recipe get deploy recipe-book -o jsonpath={.spec.replicas} | tr -d '\r')
+WANT=$(kc -n recipe get deploy recipe-book -o jsonpath='{.spec.replicas}' | tr -d '\r')
 for _ in $(seq 1 60); do
-  READY=$(kc -n recipe get deploy recipe-book -o jsonpath={.status.readyReplicas} | tr -d '\r')
+  READY=$(kc -n recipe get deploy recipe-book -o jsonpath='{.status.readyReplicas}' | tr -d '\r')
   NEWEST=$(kc -n recipe get pods -l app=recipe-book --sort-by=.metadata.creationTimestamp --no-headers | tail -1 | tr -d '\r')
   case "$NEWEST" in *"1/1"*Running*) [ "$READY" = "$WANT" ] && break ;; esac
   sleep 2
@@ -27,5 +27,5 @@ T1=$(date +%s)
 echo "$(ts) replacement ready after about $((T1 - T0)) s (includes ~4 s of IAP ssh per check)"
 kc -n recipe get pods -o wide
 wait $PROBE
-echo "probe: $(grep total= "$(ls -t "$EVIDENCE"/probe-*.log | head -1)")"
+echo "probe: $(tail -1 "$(find "$EVIDENCE" -name 'probe-*.log' -newer "$OUT" | sort | tail -1)")"
 echo "log: $OUT"
