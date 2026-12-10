@@ -59,14 +59,14 @@ jobs:
       - name: shellcheck startup and deploy scripts
         run: shellcheck deploy/*.sh scripts/*.sh
       - name: Trivy IaC scan (Terraform + Kubernetes), fail on CRITICAL
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: .
           severity: CRITICAL
           exit-code: "1"
       - name: Trivy IaC full report (all severities, for the findings table)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: .
@@ -94,14 +94,14 @@ jobs:
       - name: build
         run: docker build -t "${{ steps.meta.outputs.image }}" .
       - name: Trivy image scan, fail on CRITICAL
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.meta.outputs.image }}
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
       - name: Trivy image report
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.meta.outputs.image }}
           severity: LOW,MEDIUM,HIGH,CRITICAL
