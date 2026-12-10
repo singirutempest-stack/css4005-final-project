@@ -1,0 +1,181 @@
+21:26:46
+recipe-book   Deployment/recipe-book   cpu: <unknown>/60%   2     8     2     41m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 49m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 49m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   50m   v1.31.14+k3s1
+21:27:12
+recipe-book   Deployment/recipe-book   cpu: 6%/60%   2     8     2     41m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 50m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 50m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   50m   v1.31.14+k3s1
+21:27:37
+recipe-book   Deployment/recipe-book   cpu: 10%/60%   2     8     2     42m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 50m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 50m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   51m   v1.31.14+k3s1
+21:28:03
+recipe-book   Deployment/recipe-book   cpu: 13%/60%   2     8     2     42m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   51m   v1.31.14+k3s1
+21:28:28
+recipe-book   Deployment/recipe-book   cpu: 63%/60%   2     8     2     42m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   52m   v1.31.14+k3s1
+21:28:54
+recipe-book   Deployment/recipe-book   cpu: 188%/60%   2     8     2     43m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 51m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   52m   v1.31.14+k3s1
+21:29:19
+recipe-book   Deployment/recipe-book   cpu: 200%/60%   2     8     8     43m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 52m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 52m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   52m   v1.31.14+k3s1
+21:29:45
+recipe-book   Deployment/recipe-book   cpu: 108%/60%   2     8     8     44m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 52m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 52m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   53m   v1.31.14+k3s1
+21:30:10
+recipe-book   Deployment/recipe-book   cpu: 111%/60%   2     8     8     44m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 53m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 53m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   53m   v1.31.14+k3s1
+21:30:36
+recipe-book   Deployment/recipe-book   cpu: 112%/60%   2     8     8     44m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 53m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 53m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   54m   v1.31.14+k3s1
+21:31:01
+recipe-book   Deployment/recipe-book   cpu: 110%/60%   2     8     8     45m
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 54m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 53m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   54m   v1.31.14+k3s1
+21:31:27
+recipe-book   Deployment/recipe-book   cpu: 111%/60%   2     8     8     45m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 2s    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 54m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 54m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   55m   v1.31.14+k3s1
+21:31:52
+recipe-book   Deployment/recipe-book   cpu: 112%/60%   2     8     8     46m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 28s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 54m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 54m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   55m   v1.31.14+k3s1
+21:32:18
+recipe-book   Deployment/recipe-book   cpu: 112%/60%   2     8     8     46m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 53s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 55m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 55m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   55m   v1.31.14+k3s1
+21:32:43
+recipe-book   Deployment/recipe-book   cpu: 111%/60%   2     8     8     47m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 79s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 55m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 55m   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   56m   v1.31.14+k3s1
+21:33:09
+recipe-book   Deployment/recipe-book   cpu: 87%/60%   2     8     8     47m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 104s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 56m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 56m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   56m    v1.31.14+k3s1
+21:33:34
+recipe-book   Deployment/recipe-book   cpu: 10%/60%   2     8     8     47m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 2m10s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 56m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 56m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   57m     v1.31.14+k3s1
+21:34:00
+recipe-book   Deployment/recipe-book   cpu: 10%/60%   2     8     8     48m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 2m35s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 57m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 56m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   57m     v1.31.14+k3s1
+21:34:25
+recipe-book   Deployment/recipe-book   cpu: 10%/60%   2     8     8     48m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 3m1s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 57m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 57m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   58m    v1.31.14+k3s1
+21:34:51
+recipe-book   Deployment/recipe-book   cpu: 10%/60%   2     8     8     49m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 3m26s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 57m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 57m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   58m     v1.31.14+k3s1
+21:35:16
+recipe-book   Deployment/recipe-book   cpu: 11%/60%   2     8     8     49m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 3m52s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 58m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 58m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   58m     v1.31.14+k3s1
+21:35:42
+recipe-book   Deployment/recipe-book   cpu: 11%/60%   2     8     8     50m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 4m17s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 58m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 58m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   59m     v1.31.14+k3s1
+21:36:07
+recipe-book   Deployment/recipe-book   cpu: 11%/60%   2     8     8     50m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 4m43s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 59m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 59m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   59m     v1.31.14+k3s1
+21:36:33
+recipe-book   Deployment/recipe-book   cpu: 53%/60%   2     8     7     50m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 5m8s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 59m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 59m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   60m    v1.31.14+k3s1
+21:36:58
+recipe-book   Deployment/recipe-book   cpu: 159%/60%   2     8     8     51m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 5m34s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 60m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 59m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   60m     v1.31.14+k3s1
+21:37:24
+recipe-book   Deployment/recipe-book   cpu: 162%/60%   2     8     8     51m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 5m59s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 60m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 60m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   61m     v1.31.14+k3s1
+21:37:49
+recipe-book   Deployment/recipe-book   cpu: 142%/60%   2     8     8     52m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 6m25s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 60m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 60m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   61m     v1.31.14+k3s1
+21:38:15
+recipe-book   Deployment/recipe-book   cpu: 141%/60%   2     8     8     52m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 6m50s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 61m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 61m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   61m     v1.31.14+k3s1
+21:38:40
+recipe-book   Deployment/recipe-book   cpu: 139%/60%   2     8     8     53m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 7m16s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 61m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 61m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   62m     v1.31.14+k3s1
+21:39:06
+recipe-book   Deployment/recipe-book   cpu: 126%/60%   2     8     8     53m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 7m41s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 62m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 62m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   62m     v1.31.14+k3s1
+21:39:31
+recipe-book   Deployment/recipe-book   cpu: 52%/60%   2     8     8     53m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 8m6s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 62m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 62m    v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   63m    v1.31.14+k3s1
+21:39:57
+recipe-book   Deployment/recipe-book   cpu: 5%/60%   2     8     8     54m
+ci-daulet-tokhtarov-8413-agent-d1h3   Ready   <none>                 8m32s   v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-lr1n   Ready   <none>                 63m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready   <none>                 62m     v1.31.14+k3s1
+ci-daulet-tokhtarov-8413-k3s-server   Ready   control-plane,master   63m     v1.31.14+k3s1
