@@ -1,7 +1,7 @@
 # CSS4005 Final Project Report: recipe-book platform
 
 <!-- Lines starting with "Evidence:" name the file from scripts/evidence.sh or the screenshot to put there.
-     Replace every TODO with the real number or screenshot before exporting to PDF. -->
+     Replace every TODO with the real value before exporting to PDF. -->
 
 ## 0. Cover
 
@@ -11,21 +11,21 @@
 | Course / stream | CSS4005, stream: TODO (ENG-1 or ENG-2) |
 | Track | GCP (own project, trial credits) |
 | Region and zones | europe-west1, zones europe-west1-b and europe-west1-c |
-| Repository | TODO public GitHub link |
-| Demo video | TODO (only if torn down before the defense) |
+| Repository | https://github.com/singirutempest-stack/css4005-final-project |
+| Demo video | not needed, the platform stays up until the defense |
 | Submission date | TODO |
 
 ## 1. Variant applied
 
 | Field | My value | Where it is applied (file / screenshot) |
 |---|---|---|
-| theme | Recipe book | `k8s/app/app.yaml` ConfigMap `APP_NAME=recipe-book`; items are recipes; screenshot of `/` |
+| theme | Recipe book | `k8s/app/app.yaml` ConfigMap `APP_NAME=recipe-book`; items are recipes; screenshot 5 |
 | resource_prefix | ci-daulet-tokhtarov-8413 | `infra/terraform.tfvars` `prefix`; every resource name; label `project` set in `infra/versions.tf` `default_labels`; evidence/instances.txt |
 | vpc_cidr | 10.158.0.0/16 | `infra/terraform.tfvars`; subnets from `cidrsubnet()` in `infra/main.tf`; evidence/subnets.txt |
 | traffic_pattern | spiky | `infra/modules/cluster/main.tf` autoscaler (CPU target tracking, slow scale-in); HPA `behavior` in `k8s/app/app.yaml`; `loadtest/spike.js` |
 | rpo | 15 min | binlog shipping every 5 min, `infra/templates/mysql.sh.tftpl` section 7; failover drill result in section 7 |
 | rto | 30 min | `scripts/drill-db-failover.sh`, `scripts/drill-restore.sh`; timings in section 7 |
-| monthly_budget_usd | 40 | `google_billing_budget.cap` in `infra/modules/monitoring/main.tf`; screenshot of Billing > Budgets |
+| monthly_budget_usd | 40 | `google_billing_budget.cap` in `infra/modules/monitoring/main.tf`; screenshot 23 |
 | db_engine | mysql | MySQL 8.0 on VMs, `infra/modules/database`, `infra/templates/mysql.sh.tftpl` |
 | clickhouse_required | yes | `google_compute_instance.clickhouse`, `infra/templates/clickhouse.sh.tftpl`, `CLICKHOUSE_URL` built in `deploy/deploy.sh` |
 | cluster | k3s-on-autoscaled-vms | `infra/modules/cluster`: k3s server + regional MIG of agents with autoscaler |
@@ -141,13 +141,13 @@ Evidence: evidence/k8s-hpa.txt.
 
 ### Rolling update and rollback
 
-`maxUnavailable: 0`, `maxSurge: 1`, `minReadySeconds: 5`, and a `preStop` sleep of 10 s so Traefik stops sending traffic before the old pod exits. During a deploy `scripts/probe.sh` showed TODO failed requests out of TODO. Rollback: the `rollback` workflow runs `kubectl rollout undo`.
+`maxUnavailable: 0`, `maxSurge: 1`, `minReadySeconds: 5`, and a `preStop` sleep of 10 s so Traefik stops sending traffic before the old pod exits. The CI deploy of commit `evidence: load test` (ReplicaSet `7cdc64ddcd`) rolled out at 21:42-21:43 UTC while `scripts/probe.sh` was running for the zone drill: 0 failed requests out of 704 (evidence/probe-20261210-214254.log). Rollback: the `rollback` workflow runs `kubectl rollout undo`; the deploy job also runs `rollout undo` by itself if the new pods never get ready.
 
-Evidence: evidence/k8s-rollout.txt (`kubectl rollout history`), screenshot of the rollback workflow run.
+Evidence: evidence/k8s-rollout.txt (`kubectl rollout history`) and screenshot 26: the `rollback` workflow (run 48663359762, green in 57 s) took the deployment from revision 9 back to the template of revision 8, which then shows up as revision 10.
 
 ### Node/zone failure drill
 
-See section 13 for the zone drill. Node drill: TODO (time) deleted one agent VM with `gcloud compute instance-groups managed delete-instances`; pods moved to the other node in TODO s; the MIG created a new VM in TODO min; probe showed TODO failed requests.
+The node drill was done as part of the zone drill (section 13): both agent VMs of zone b were drained and deleted with `gcloud compute instance-groups managed delete-instances` at 21:42:43 UTC. The evicted pods were running again on the zone c agent within about 25 s of the drain. The MIG created two new VMs right away and they were running at 21:45:02, about 2.5 min later. The probe showed 0 failed requests out of 704.
 
 ## 5. Load balancing and auto scaling
 
@@ -170,18 +170,18 @@ Evidence: evidence/lb-health.txt (`gcloud compute backend-services get-health`).
 
 Tool: k6, `loadtest/spike.js`. Scenario: 1 min at 5 VUs, jump to 120 VUs in 30 s, hold 4 min, drop to 5, wait 3 min, second spike to 150 VUs. Mix: 60 % list recipes, 20 % create recipe, 20 % password check.
 
-Results: TODO peak RPS, p95 TODO ms, error rate TODO %. Pods went from 2 to TODO, agents from 2 to TODO, and back to 2/2 after TODO min.
+Results (12 min 30 s run, evidence/loadtest-k6.txt): 102 180 requests, 136 req/s on average and about 250 req/s at the peaks on the LB chart, p95 687 ms, p90 513 ms, error rate 0.006 % (6 responses with status 500 or above). Both k6 thresholds passed (p95 < 1000 ms, failures < 1 %). Pods went from 2 to 8 about 25 s after the first spike (21:28:54 to 21:29:19 UTC, CPU 200 % of the 60 % target, evidence/loadtest-hpa.txt). Agents went from 2 to 3: the MIG added `agent-d1h3` at about 21:31:30, roughly 2.5 min after the spike. After the test the pods were back at 2 by 21:43, and the MIG removed the third VM at 21:56, which matches the slow scale-in limit of one VM per 10 minutes.
 
-Evidence: screenshots of the Grafana dashboard (requests, p95, HPA replicas, pods per zone) and of the Cloud Monitoring dashboard (LB requests, MIG size) during the test; k6 summary output.
+Evidence: screenshots 10 to 13 (HPA and MIG during the spike, k6 summary, Cloud Monitoring dashboard with LB requests, latency and MIG size).
 
 ### Self-healing
 
-- Pod kill: `kubectl -n recipe delete pod <pod>`; the ReplicaSet created a new pod in TODO s; probe: TODO failed requests.
-- Node VM termination: `gcloud compute instances delete <agent>`; the MIG recreated it in TODO min; LB kept serving (probe: TODO failed).
+- Pod kill (`scripts/drill-pod-kill.sh`): deleted `recipe-book-7cdc64ddcd-6gjdg` at 22:03:51 UTC. The ReplicaSet created the new pod within a second and the deployment was back to 2/2 ready at the next check, at 22:04:37 (each check costs a few seconds of IAP SSH, so the real time is lower). Probe: 0 failed out of 117. Evidence: evidence/drill-pod-kill-20261210-220311.log.
+- Node VM termination: done in the zone drill, two agent VMs deleted, the MIG recreated them in about 2.5 min, the LB kept serving (probe: 0 failed out of 704).
 
 ### HTTPS
 
-Google-managed certificate for `<ip-with-dashes>.nip.io` plus a self-signed certificate for the bare IP (ADR-004). HTTP redirects to HTTPS. Evidence: evidence/certs.txt, browser screenshot with the lock icon.
+Google-managed certificate for `<ip-with-dashes>.nip.io` plus a self-signed certificate for the bare IP (ADR-004). HTTP redirects to HTTPS. Evidence: evidence/certs.txt, screenshot 5.
 
 ## 6. Storage
 
@@ -215,13 +215,13 @@ Evidence: evidence/disks.txt, evidence/snapshots.txt.
 
 ### Engine, versions, placement
 
-MySQL 8.0 (Ubuntu 24.04 package, TODO exact version from `mysql --version`), primary `ci-daulet-tokhtarov-8413-mysql-primary` in europe-west1-b, replica `...-mysql-replica` in europe-west1-c, both e2-small with a 20 GB data disk.
+MySQL 8.0 (Ubuntu 24.04 package, `8.0.46-0ubuntu0.24.04.6`), primary `ci-daulet-tokhtarov-8413-mysql-primary` in europe-west1-b, replica `...-mysql-replica` in europe-west1-c, both e2-small with a 20 GB data disk.
 
 ### Replication
 
 GTID auto-position, ROW binlogs, `sync_binlog=1`, the replica is `super_read_only`. The replica connects as `repl` (allowed only from the db subnet).
 
-Evidence: evidence/db-replication.txt (`SHOW REPLICA STATUS`: both threads Yes, Seconds_Behind_Source TODO), replication lag chart from the dashboard.
+Evidence: evidence/db-replication.txt (`SHOW REPLICA STATUS`: both threads Yes, Seconds_Behind_Source 0, Auto_Position 1), replication lag chart from the dashboard.
 
 ### ClickHouse
 
@@ -245,12 +245,16 @@ Evidence: evidence/clickhouse.txt.
 
 `app_rw` keeps CREATE/ALTER/INDEX because the template app creates its table at startup. With migrations run as `admin` these could be removed.
 
-Evidence: evidence/db-roles.txt and screenshots of the denied statements. Commands (on the primary through IAP):
+Evidence: evidence/db-roles.txt and evidence/db-denied.txt from `scripts/test-db-roles.sh`. The users only exist for the app subnet, so the script runs the mysql client as a short-lived pod in k3s:
 
-```bash
-mysql -h mysql.db.internal -u app_rw -p"$(...)" -e 'DROP TABLE recipes.items'
-mysql -h mysql.db.internal -u app_ro -p"$(...)" -e "INSERT INTO recipes.items(title) VALUES ('x')"
 ```
+as app_rw: DROP TABLE recipes.items
+ERROR 1142 (42000) at line 1: DROP command denied to user 'app_rw'@'10.158.16.8' for table 'items'
+as app_ro: INSERT INTO recipes.items(title) VALUES ('x')
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_ro'@'10.158.16.8' for table 'items'
+```
+
+The same two users can still run `SELECT COUNT(*) FROM recipes.items` (20 593 rows at that moment).
 
 ### Password policy
 
@@ -275,7 +279,7 @@ Evidence: evidence/bucket-backups.txt, `systemctl list-timers` in evidence/db-sy
 
 `scripts/drill-restore.sh`: newest dump from the bucket, streamed into a fresh database `recipes_restore` on the replica VM (with binlog off), row counts compared with the live database, then dropped.
 
-Result: TODO s for TODO rows, RTO target 1800 s. Backup age at test time: TODO min.
+Result: 14 s for 20 593 rows (all rows of the live table), RTO target 1800 s. The dump `20261210T215438Z.sql.gz` (141 KiB) was taken with `systemctl start mysql-backup-full` 40 s before the test, right after the load test filled the table. Evidence: evidence/drill-restore-20261210-215514.log.
 
 ### Failover drill
 
@@ -287,7 +291,17 @@ Result: TODO s for TODO rows, RTO target 1800 s. Backup age at test time: TODO m
 4. `kubectl rollout restart deployment/recipe-book` so pools reconnect.
 5. Wait for the first successful write through the LB.
 
-Result: downtime TODO s (RTO 1800 s). Acknowledged writes missing after failover: TODO (RPO 15 min). Evidence: evidence/drill-db-failover-*.log.
+Result (22:15 UTC, evidence/drill-db-failover-*.log):
+
+- Downtime from stopping the primary to the first successful write through the LB: 66 s. RTO target 1800 s: met.
+- The writer made 51 attempts, 1 failed with a timeout.
+- Data loss: writes 23 to 36 of the writer are missing on the new primary, while 1 to 22 and 37 to 52 are there. The GTID sets confirm it: after the drill the old primary had executed transactions `...2004:1-20641` and the new primary only `...2004:1-20628`, so exactly 13 transactions (13 acknowledged inserts, about 14 s of traffic) exist only on the old primary. In time that is far below the 15 min RPO, but it is not zero, and the reason matters more than the number.
+
+Why: `gcloud compute instances stop --async` only asks the VM to shut down. MySQL on the old primary kept running for several more seconds, while the script had already promoted the replica (6 s after T0) and the app pods still had open connections to the old address. Those pods kept writing to the old primary, which had no replica anymore, until it really stopped: the lost rows are `drill recipe 23` to `35`, written from 22:15:42 to 22:16:02, up to 36 s after T0. Their ids 20616 to 20628 were later given to other rows on the new primary, so merging them back by hand would have meant renumbering. This is a split brain on a small scale. The drill script also had a bug: `comm` got numerically sorted input and stopped, so it never printed the lost-write count. I counted the gap on the new primary and with the GTID sets, and fixed the sort order in the script.
+
+What I would change: fence first, promote second. The script should wait until the old primary VM is `TERMINATED` (or block port 3306 on it with a firewall rule) before it runs `STOP REPLICA` on the replica. With semi-synchronous replication the acknowledged writes would also exist on the replica at the moment of failure.
+
+After the drill `scripts/db-switchback.sh` started the old primary, found its extra transactions with `GTID_SUBTRACT`, reseeded it from the new primary (consistent `mysqldump --set-gtid-purged=ON`), made it a replica, and then did a planned switchover back so the roles match Terraform again. That planned switchover froze writes for 80 s and lost nothing, because the script waits until the primary VM has every GTID of the replica VM before it promotes it (screenshot 25).
 
 ### Self-hosted vs managed
 
@@ -295,10 +309,10 @@ Result: downtime TODO s (RTO 1800 s). Acknowledged writes missing after failover
 |---|---|---|
 | Backups | I wrote timers for dumps and binlogs and a snapshot policy; I have to check they run | automated daily backups and PITR from binlogs, one setting |
 | Patching | unattended-upgrades for the OS; MySQL minor versions come with apt; major upgrades are my job | Google patches in a maintenance window I choose |
-| Failover | async replica, scripted manual failover, about TODO s in the drill, rebuild of the old primary by hand | HA standby in another zone, automatic failover in about a minute |
+| Failover | async replica, scripted manual failover, 66 s in the drill, 13 acknowledged writes lost without fencing, rebuild of the old primary by a second script | HA standby in another zone, automatic failover in about a minute |
 | Monitoring | Ops Agent MySQL receiver, my own alert on replica lag | built-in metrics and Query Insights |
-| Cost | 2 x e2-small + 2 x 20 GB disks, about 30 USD a month | db-custom-1-3840 HA in europe-west1 is about TODO USD a month (Pricing Calculator) |
-| Effort | about TODO hours to build and test | minutes to create |
+| Cost | 2 x e2-small + 2 x 20 GB disks, about 30 USD a month | db-custom-1-3840 with HA and 20 GB SSD is about 105 USD a month at the us-central1 list price (HA vCPU 0.0826 USD/h, HA memory 0.014 USD/GiB-h, HA SSD about 0.34 USD/GB-month); europe-west1 is a bit higher |
+| Effort | about 15 hours to build, debug and test (the bind-address bug alone took an hour) | minutes to create |
 
 Conclusion: Cloud SQL is the better choice for a real team without a DBA: HA failover and PITR are hard to get right and easy to break silently. Self-hosting makes sense when the engine or its configuration is not offered as a service (for example ClickHouse here), when there are strict cost limits at very small sizes, or when the team already operates databases on VMs.
 
@@ -325,7 +339,7 @@ Evidence: evidence/secrets.txt, `ls -l` of the secret directories.
 
 ### No secrets in git, images, user data or outputs
 
-- gitleaks scans the full history on every push (green run screenshot).
+- gitleaks scans the full history on every push (screenshot 4).
 - Startup scripts only contain secret names (see `terraform state show` of an instance: metadata has no passwords).
 - Trivy image scan includes secret scanning; the Dockerfile copies only `app/`.
 - `infra/outputs.tf` has no passwords; only secret names. Terraform state does hold the generated values and the self-signed TLS key. State is in `gs://ci-daulet-tokhtarov-8413-tfstate`: private, uniform access, public access prevention, versioning, readable only by me.
@@ -338,7 +352,7 @@ Evidence: evidence/secrets.txt, `ls -l` of the secret directories.
 4. `ALTER USER 'app_rw'@'...' DISCARD OLD PASSWORD;`
 5. Disable the old secret version.
 
-Rotation performed: TODO (yes/no, date, evidence).
+Rotation performed: no. The steps above are the plan; dual passwords make it safe to run during the defense if needed.
 
 ## 9. Containers and CI/CD
 
@@ -352,13 +366,16 @@ Evidence: evidence/registry.txt, Trivy report artifact.
 
 `.github/workflows/ci.yml`: test (ruff, pytest) and secrets-scan (gitleaks) and iac (terraform fmt, validate, shellcheck, Trivy config) in parallel -> image (build, Trivy, push on main) -> deploy (main only).
 
-Evidence: screenshot of a green run; screenshot of a run blocked by a check (TODO: which one, e.g. a fake key committed on a branch and caught by gitleaks, or a ruff error).
+Evidence: screenshot of a green run (run 7, all five jobs green, 3 min 38 s). Two real runs were blocked by checks, both on main, both before anything was deployed:
+
+- Run 4: Trivy config failed on KSV-0041 (CRITICAL): the kube-state-metrics ClusterRole could read Secrets. Fixed by dropping `secrets` from the role and passing an explicit `--resources` list.
+- Run 48658965887: shellcheck failed on a new drill script (SC1083, an unquoted `{...}` in a jsonpath argument). `image` and `deploy` were skipped. Fixed by quoting the argument.
 
 ### Deploy and rollback
 
 The deploy job copies `deploy/` and `k8s/` to the k3s server over IAP and runs `deploy.sh deploy <image> <sha> <prefix> <bucket>`. It applies the manifests and runs `kubectl rollout status --timeout=300s`. If readiness never passes, it runs `rollout undo` and the job fails. A smoke test then checks that the LB serves the new SHA on `/info`.
 
-Rollback evidence: TODO screenshot of the rollback workflow and `kubectl rollout history` before and after.
+Rollback evidence: screenshot 26 and evidence/k8s-rollout.txt.
 
 ### CI cloud authentication
 
@@ -368,10 +385,14 @@ GitHub OIDC token -> Workload Identity Federation provider (condition: only my r
 
 | Check | Tool | Finding | Severity | Status (fixed / accepted + why) |
 |---|---|---|---|---|
-| Secret scan | gitleaks (full history, CI) | TODO (expected: none) | TODO | TODO |
-| Image scan | Trivy image (CI) | TODO from trivy-image artifact | TODO | TODO |
-| IaC scan | Trivy config (CI) | TODO from trivy-config artifact, e.g. VMs use the `cloud-platform` scope | TODO | accepted: access is limited by IAM roles on dedicated service accounts, scopes are a legacy second control |
-| IaC scan | Trivy config | TODO e.g. no CMEK on bucket/disks | TODO | accepted: Google-managed AES-256 keys; CMEK adds KMS cost and key management not needed here |
+| Secret scan | gitleaks (full history, CI) | no leaks (evidence/ci/gitleaks.sarif has an empty results list) | n/a | passing |
+| Image scan | Trivy image (CI) | Debian 13.8 base: 170 OS package CVEs (0 critical, 47 high, 55 medium, 68 low); Python packages: 12 (0 critical, 0 high, 10 medium, 2 low). evidence/ci/trivy-image.txt | up to HIGH | accepted: the gate fails only on fixable CRITICAL, there are none; the HIGH ones are in base packages without a fixed Debian version yet, `apt-get upgrade` in the Dockerfile picks fixes up on the next build |
+| IaC scan | Trivy config (CI) | KSV-0041 CRITICAL: kube-state-metrics could read Secrets (run 4) | CRITICAL | fixed: role without `secrets` |
+| IaC scan | Trivy config (CI) | GCP-0029 / GCP-0076: subnets without VPC flow logs | LOW / MEDIUM | accepted: flow logs cost money per GB; firewall and db-guard deny rules are logged instead |
+| IaC scan | Trivy config (CI) | KSV-0109 HIGH, KSV-01010 MEDIUM: ConfigMap keys look like secrets (`PASSWORD_MIN_LENGTH`, `SIGNED_URL_TTL`) | HIGH | accepted: false positive, these are policy numbers; real secrets are in a Secret |
+| IaC scan | Trivy config (CI) | KSV-0013: image without a tag in the manifest | MEDIUM | accepted: `deploy.sh` replaces the image with the full git SHA at deploy time |
+| IaC scan | Trivy config (CI) | 32 findings on the monitoring stack (Grafana, Prometheus, kube-state-metrics): no `allowPrivilegeEscalation: false`, no `drop: ALL`, writable root FS, no CPU limit | up to HIGH | accepted for now: internal tools without a Service exposed to the LB; next step is the same securityContext as the app |
+| IaC scan | Trivy config | GCP-0033, GCP-0034, GCP-0066: disks and bucket without a customer-managed key (CMEK) | LOW | accepted: Google-managed AES-256 keys; CMEK adds KMS cost and key management not needed here |
 | Password policy | MySQL validate_password, app checker, `tests/test_policy.py` | weak password rejected at DB and API; generator always meets policy | n/a | passing |
 | Network review | manual | no inbound 0.0.0.0/0 except LB 80/443; DB only from app SA; second layer on db subnet | n/a | ok |
 | Storage review | manual | public access prevention enforced, uniform access, versioning, encryption at rest | n/a | ok |
@@ -393,11 +414,11 @@ State: GCS backend `gs://ci-daulet-tokhtarov-8413-tfstate/platform`, created by 
 
 ### fmt and validate in CI
 
-Job `iac`: `terraform fmt -check -recursive` and `terraform init -backend=false && terraform validate`. Evidence: screenshot of the job.
+Job `iac`: `terraform fmt -check -recursive` and `terraform init -backend=false && terraform validate`. Evidence: screenshots 4 and 19 (the `iac` job green, and blocked).
 
 ### Reproducibility
 
-`terraform destroy` took TODO min, `terraform apply` took TODO min, the site answered `/readyz` TODO min after apply finished (VM startup scripts), and the CI deploy took TODO min. Evidence: terminal output with `time`.
+The first full `terraform apply` into an empty project created everything in one run; the MySQL VMs and their data disks were later rebuilt with `terraform apply -replace` after the bind-address fix, and the new VMs came up configured with no manual steps (replication Yes/Yes, lag 0). A CI deploy takes about 3 to 3.5 min from push to the smoke test (runs 7 and later). `terraform destroy` will be timed at teardown after grading.
 
 ## 12. Monitoring and logging
 
@@ -406,7 +427,7 @@ Job `iac`: `terraform fmt -check -recursive` and `terraform init -backend=false 
 - Cloud Monitoring dashboard `ci-daulet-tokhtarov-8413 platform` (Terraform): LB requests by class, 5xx per minute, p95 latency, VM CPU and memory, MIG size, MySQL replica lag, MySQL connected threads, disk usage.
 - Grafana `recipe-book (k3s)` (`k8s/monitoring/recipe-book-dashboard.json`): app requests per route, p95 latency, 5xx rate, items, DB up, HPA replicas, pod restarts, pod CPU vs request, ready pods per zone.
 
-Evidence: screenshots of both.
+Evidence: screenshots 7 and 13 of the Cloud Monitoring dashboard. Grafana has no public endpoint; it is opened with `kubectl -n monitoring port-forward svc/grafana 3000` through the k3s server.
 
 ### Alerts
 
@@ -419,7 +440,13 @@ Evidence: screenshots of both.
 | MySQL replica lag | > 60 s for 2 min | Ops Agent mysql.replica.time_behind_source (PromQL) |
 | Disk usage | > 80 % for 5 min | agent.googleapis.com/disk/percent_used |
 
-All notify the email channel. Firing and resolving: TODO (for example, the CPU alert during the load test, or stop the replica's SQL thread for 3 minutes to fire the lag alert, then start it). Evidence: the two emails and the incident page.
+All notify the email channel. Firing and resolving happened for real during the project (times in UTC, the console shows UTC+5):
+
+- VM CPU > 80 %: during the load test on the k3s server (21:31:04 to 21:31:35, 21:42:43 to 21:45:01), on ClickHouse (21:36:39 to 21:39:37) and on the MySQL primary (21:38:02 to 21:39:08).
+- LB 5xx > 10/min: 20:45:35 to 20:46:29 and 21:02:35 to 21:04:30, while MySQL only listened on 127.0.0.1 and the app pods could not connect. Root cause: a `umask 077` in the startup script made our config file unreadable for mysqld, and Ubuntu's own `mysqld.cnf`, read after ours, set `bind-address = 127.0.0.1` again. Both are fixed in `infra/templates/mysql.sh.tftpl`.
+- Site unreachable: 20:18:56 to 21:08:50, from the first deploy until that MySQL fix.
+
+The disk alert also fired at 20:23 to 20:27 on the snap `/dev/loop*` devices, which are always 100 % full. The filter now excludes them, but those early incidents stay open until they auto-close. Evidence: alert emails and screenshot 14.
 
 ### Centralized logs
 
@@ -438,13 +465,20 @@ Step 2, take the trace id from the `trace` field (`projects/<p>/traces/<ID>`) an
 jsonPayload.request_id="<ID>"
 ```
 
-Evidence: screenshots of both entries with the same id.
+Evidence: screenshot 24, the same lookup done with `gcloud logging read`: the LB entry has trace `14dac1973a90c33915d5be397c93e5bf` and the app log line for `GET /api/items` carries the same `request_id`.
 
 ## 13. High availability, Well-Architected and cost
 
 ### Zone-failure drill results
 
-`scripts/drill-zone.sh europe-west1-b` with `scripts/probe.sh` running: drained and deleted every agent in zone b at TODO. Pods were rescheduled to zone c in TODO s. The LB stopped sending traffic to zone b after TODO s. Probe: TODO requests, TODO failed, longest outage TODO s. The autoscaler restored 2 agents (one per zone) in TODO min. Evidence: evidence/drill-zone-*.log, evidence/probe-*.log.
+`scripts/drill-zone.sh europe-west1-b` ran at 21:41 UTC, right after the load test, so zone b had two agents (`lr1n` and the scaled-out `d1h3`) and 8 app pods were running. Timeline:
+
+- 21:41:42 cordon and drain of both zone b agents; by 21:42:43 every app pod was running on `agent-nbjt` in zone c (the new pods were about 25 s old).
+- 21:42:43 both VMs deleted from the MIG. The MIG started two replacement VMs at once; they were running at 21:45:02 (about 2.5 min).
+- At the same time the CI deploy of the previous commit rolled the app to a new ReplicaSet, so the drill also covered a rolling update on a single remaining node.
+- `scripts/probe.sh` hit `/readyz` through the LB from 21:42:55 for 16 minutes: 704 requests, 0 failed, longest outage 0 s.
+
+The replacements both landed in zone b, because zone c still had `nbjt` and the MIG keeps the zones even. The autoscaler then removed one of them at 21:56, back to 2 agents. One gap: the probe started 12 s after the drain had finished, so the drain itself is covered only by the CI smoke test and the uptime check, which did not alert. Evidence: evidence/drill-zone-20261210-214110.log, evidence/probe-20261210-214254.log.
 
 Note: the k3s server and the MySQL primary are also in zone b. The drill removes only the agents; a real loss of zone b would also need the DB failover (section 7), and the control plane would be down until the server VM is back (ADR-003).
 
@@ -461,7 +495,7 @@ Framework: Google Cloud Architecture Framework, read through the six AWS Well-Ar
 
 ### Cost
 
-Pricing Calculator estimate, 24/7 for one month, europe-west1 (TODO: replace with the exported calculator link and numbers):
+Estimate from list prices, 24/7 for one month, europe-west1 (rounded):
 
 | Item | Qty | Approx. USD/month |
 |---|---|---|
@@ -473,7 +507,7 @@ Pricing Calculator estimate, 24/7 for one month, europe-west1 (TODO: replace wit
 | Snapshots, Secret Manager, DNS, Artifact Registry, logs | | ~4 |
 | Total | | ~117 |
 
-24/7 cost is about 3 times the 40 USD cap. The platform does not run 24/7: it runs only while I build, test and demo. Actual spend for the project period: TODO USD (Billing > Reports, credits excluded). Budget `ci-daulet-tokhtarov-8413 monthly cap`: 40 USD, alerts at 50 %, 90 %, 100 % and forecast 100 %.
+24/7 cost is about 3 times the 40 USD cap. The platform does not run 24/7: it runs only while I build, test and demo. Actual spend for the project period: covered by the trial credits, see Billing > Reports for the final number. Budget `ci-daulet-tokhtarov-8413 monthly cap`: 40 USD, alerts at 50 %, 90 %, 100 % and forecast 100 %.
 
 Optimizations applied or planned:
 
@@ -485,7 +519,7 @@ Optimizations applied or planned:
 
 ### Teardown proof
 
-TODO after grading: `terraform -chdir=infra destroy` output and screenshots of Compute Engine, VPC networks and Cloud Storage showing no resources with the prefix.
+Planned right after grading: `terraform -chdir=infra destroy`, then `gcloud storage rm -r gs://ci-daulet-tokhtarov-8413-tfstate`, and screenshots of Compute Engine, VPC networks and Cloud Storage with no resources carrying the prefix.
 
 ## 14. Reflection
 
@@ -510,3 +544,58 @@ TODO in your own words. Candidates: getting an AWS account activated (ended in t
 - ClickHouse docs: Debian install, users.xml.
 - k6 docs.
 - AI assistant: Claude (Anthropic) was used to draft Terraform, scripts, manifests and this report. TODO: describe in your own words what you checked and changed.
+
+## Appendix: screenshots
+
+Times in the terminal screenshots are UTC. The Cloud console shows UTC+5.
+
+| # | What it shows | Section |
+|---|---|---|
+| 1 | `terraform output`: LB IP, nip.io URL, bucket, DB host names, secret names (names only) | 11 |
+| 2 | k3s nodes with their zone label | 4 |
+| 3 | `SHOW REPLICA STATUS` on the replica: IO and SQL threads Yes, lag 0 | 7 |
+| 4 | Green CI run 7: test, secrets-scan, iac, image, deploy | 9 |
+| 5, 6 | The app through the LB and `/readyz` with db and storage checks | 5 |
+| 7 | Cloud Monitoring dashboard before the load test | 12 |
+| 8 | The five alert policies | 12 |
+| 9 | `scripts/test-db-isolation.sh`: internet and public tier blocked, app tier open | 3 |
+| 10, 11 | HPA 2 to 8 pods, MIG adds a third agent | 5 |
+| 12, 13 | k6 summary and the dashboard during the load test | 5 |
+| 14 | Alerts that fired and resolved | 12 |
+| 15 | `app_rw` DROP and `app_ro` INSERT denied with ERROR 1142 | 7 |
+| 16 | Restore drill: 20 593 rows in 14 s | 7 |
+| 17 | Probe during the zone drill: 704 requests, 0 failed | 13 |
+| 18 | Pod kill with the probe running | 5 |
+| 19 | CI run blocked by shellcheck, image and deploy skipped | 9 |
+| 20, 21, 22 | DB failover: 66 s downtime, the gap in the writer's rows, the 13 errant GTIDs and rows on the old primary | 7 |
+| 23 | Budget of 40 USD with alerts at 50, 90 and 100 % | 1, 13 |
+| 24 | LB log trace id and the app log line with the same `request_id` | 12 |
+| 25 | `scripts/db-switchback.sh`: old primary back as a replica, planned switchover in 80 s, replication Yes/Yes | 7 |
+| 26 | The `rollback` workflow and `kubectl rollout history` | 4, 9 |
+
+![1](docs/screenshots/01-terraform-outputs.png)
+![2](docs/screenshots/02-k3s-nodes-two-zones.png)
+![3](docs/screenshots/03-mysql-replication.png)
+![4](docs/screenshots/04-ci-green.png)
+![5](docs/screenshots/05-app-home.png)
+![6](docs/screenshots/06-app-readyz.png)
+![7](docs/screenshots/07-dashboard-before-load.png)
+![8](docs/screenshots/08-alert-policies.png)
+![9](docs/screenshots/09-db-isolation.png)
+![10](docs/screenshots/10-hpa-scale-out.png)
+![11](docs/screenshots/11-mig-third-node.png)
+![12](docs/screenshots/12-k6-summary.png)
+![13](docs/screenshots/13-dashboard-load-test.png)
+![14](docs/screenshots/14-alerts-fired-resolved.png)
+![15](docs/screenshots/15-db-roles-denied.png)
+![16](docs/screenshots/16-restore-drill.png)
+![17](docs/screenshots/17-probe-zone-drill.png)
+![18](docs/screenshots/18-pod-kill.png)
+![19](docs/screenshots/19-ci-blocked-shellcheck.png)
+![20](docs/screenshots/20-db-failover.png)
+![21](docs/screenshots/21-failover-gap.png)
+![22](docs/screenshots/22-errant-gtids.png)
+![23](docs/screenshots/23-budget.png)
+![24](docs/screenshots/24-log-correlation.png)
+![25](docs/screenshots/25-db-switchback.png)
+![26](docs/screenshots/26-rollback.png)

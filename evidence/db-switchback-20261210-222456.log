@@ -1,0 +1,61 @@
+22:25:01 1. start the old primary and make it read-only
+Starting instance(s) ci-daulet-tokhtarov-8413-mysql-primary...
+..done.
+Updated [https://compute.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-mysql-primary].
+Instance internal IP is 10.158.32.4
+22:26:43 2. errant transaction check (old primary must be a subset of the new one)
+old primary: 08291173-f4dc-11f1-818f-42010a9e2004:1-20641
+new primary: 08291173-f4dc-11f1-818f-42010a9e2004:1-20628,152dc5f8-f4dc-11f1-93d4-42010a9e2003:1-19
+old primary has transactions the new one never got (writes acknowledged after the promotion):
+08291173-f4dc-11f1-818f-42010a9e2004:20629-20641
+rows on the old primary that are missing on the new one:
+20616	drill recipe 23	2026-12-10 22:15:42
+20617	drill recipe 24	2026-12-10 22:15:44
+20618	drill recipe 25	2026-12-10 22:15:45
+20619	drill recipe 26	2026-12-10 22:15:46
+20620	drill recipe 27	2026-12-10 22:15:48
+20621	drill recipe 28	2026-12-10 22:15:50
+20622	drill recipe 29	2026-12-10 22:15:51
+20623	drill recipe 30	2026-12-10 22:15:53
+20624	drill recipe 31	2026-12-10 22:15:54
+20625	drill recipe 32	2026-12-10 22:15:57
+20626	drill recipe 33	2026-12-10 22:15:59
+20627	drill recipe 34	2026-12-10 22:16:00
+20628	drill recipe 35	2026-12-10 22:16:02
+22:27:52 reseed the old primary from the new one (drop recipes, reset GTIDs, load a consistent dump)
+old primary GTIDs now: 08291173-f4dc-11f1-818f-42010a9e2004:1-20628,152dc5f8-f4dc-11f1-93d4-42010a9e2003:1-20
+22:28:34 3. old primary replicates from the new one
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+22:29:12 4. planned switchover back: freeze writes on the replica VM
+22:29:45 primary VM caught up, promote it
+NAME: mysql.db.internal.
+TYPE: A
+TTL: 30
+DATA: 10.158.32.4
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+deployment.apps/recipe-book restarted
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+deployment "recipe-book" successfully rolled out
+22:30:32 writes back on the primary VM after 80 s
+22:30:32 5. replica VM follows the primary again
+                  Source_Host: 10.158.32.4
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+                Auto_Position: 1
+log: /home/singirutempest/repo/evidence/db-switchback-20261210-222456.log

@@ -6,26 +6,31 @@ To increase the performance of the tunnel, consider installing NumPy. For instru
 please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
 
 NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/recipe-book   2/2     2            2           28m
+deployment.apps/recipe-book   2/2     2            2           109m
 
 NAME                                     DESIRED   CURRENT   READY   AGE
-replicaset.apps/recipe-book-556db99bdf   0         0         0       28m
-replicaset.apps/recipe-book-847fbcccc5   2         2         2       6m17s
-replicaset.apps/recipe-book-84f855947d   0         0         0       19m
+replicaset.apps/recipe-book-556db99bdf   0         0         0       109m
+replicaset.apps/recipe-book-5df88d58cc   0         0         0       69m
+replicaset.apps/recipe-book-64dffd6cbb   0         0         0       21m
+replicaset.apps/recipe-book-657754476b   0         0         0       4m53s
+replicaset.apps/recipe-book-7cdc64ddcd   0         0         0       52m
+replicaset.apps/recipe-book-847fbcccc5   0         0         0       86m
+replicaset.apps/recipe-book-84f855947d   0         0         0       100m
+replicaset.apps/recipe-book-f67dd546c    2         2         2       19m
 
 NAME                  TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
-service/recipe-book   ClusterIP   10.43.10.58   <none>        80/TCP    28m
+service/recipe-book   ClusterIP   10.43.10.58   <none>        80/TCP    109m
 
 NAME                                    CLASS     HOSTS   ADDRESS   PORTS   AGE
-ingress.networking.k8s.io/recipe-book   traefik   *                 80      28m
+ingress.networking.k8s.io/recipe-book   traefik   *                 80      109m
 
 NAME                                     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-poddisruptionbudget.policy/recipe-book   1               N/A               1                     28m
+poddisruptionbudget.policy/recipe-book   1               N/A               1                     109m
 
 NAME                           DATA   AGE
-configmap/kube-root-ca.crt     1      37m
-configmap/recipe-book-config   10     28m
+configmap/kube-root-ca.crt     1      117m
+configmap/recipe-book-config   10     109m
 
 NAME                         TYPE                             DATA   AGE
-secret/ar-pull               kubernetes.io/dockerconfigjson   1      38m
-secret/recipe-book-secrets   Opaque                           3      28m
+secret/ar-pull               kubernetes.io/dockerconfigjson   1      118m
+secret/recipe-book-secrets   Opaque                           3      109m

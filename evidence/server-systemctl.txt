@@ -7,19 +7,19 @@ please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the
 
 ● k3s.service - Lightweight Kubernetes
      Loaded: loaded (/etc/systemd/system/k3s.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-10 20:36:17 UTC; 38min ago
+     Active: active (running) since Thu 2026-12-10 20:36:17 UTC; 1h 58min ago
        Docs: https://k3s.io
    Main PID: 6818 (k3s-server)
-      Tasks: 56
-     Memory: 585.9M (peak: 793.2M)
-        CPU: 5min 25.434s
+      Tasks: 74
+     Memory: 559.5M (peak: 1.0G)
+        CPU: 11min 24.933s
      CGroup: /system.slice/k3s.service
-             ├─6818 "/usr/local/bin/k3s server"
-             ├─7029 "containerd "
-             ├─8031 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id ff0513202a15dbab75da4a9f8389b97f56542a96fa590571d54499641ecc27e7 -address /run/k3s/containerd/containerd.sock
-             └─8464 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id 9a796f753ca23da3a31a74d617be4594107d90018c3f8a87dc5c22835dc5a0c1 -address /run/k3s/containerd/containerd.sock
+             ├─ 6818 "/usr/local/bin/k3s server"
+             ├─ 7029 "containerd "
+             ├─ 8031 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id ff0513202a15dbab75da4a9f8389b97f56542a96fa590571d54499641ecc27e7 -address /run/k3s/containerd/containerd.sock
+             ├─ 8464 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id 9a796f753ca23da3a31a74d617be4594107d90018c3f8a87dc5c22835dc5a0c1 -address /run/k3s/containerd/containerd.sock
+             └─18051 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id 6402e113bc9c358cc6d966d08281f1a855444312de6dbcb4428f51d0c035702f -address /run/k3s/containerd/containerd.sock
 
-Dec 10 21:09:04 ci-daulet-tokhtarov-8413-k3s-server k3s[6818]: I1210 21:09:04.922232    6818 range_allocator.go:247] "Successfully synced" key="ci-daulet-tokhtarov-8413-agent-lr1n"
 Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess                                                 
 udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=16))              
 udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=14))              

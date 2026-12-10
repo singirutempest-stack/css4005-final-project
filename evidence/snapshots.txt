@@ -1,2 +1,36 @@
 == gcloud compute snapshots list --filter=labels.project=ci-daulet-tokhtarov-8413 --format=table(name,sourceDisk.basename(),creationTimestamp,diskSizeGb,storageBytes)
-WARNING: The following filter keys were not present in any resource : labels.project
+NAME: ci-daulet-tokhtarov-europe-west1-b-20261210213225-qr4q1hz9
+SRC_DISK: ci-daulet-tokhtarov-8413-mysql-primary-data
+CREATION_TIMESTAMP: 2026-12-10T13:32:25.980-08:00
+DISK_SIZE_GB: 20
+STORAGE_BYTES: 7179712
+
+NAME: ci-daulet-tokhtarov-europe-west1-b-20261210213225-ujxiycob
+SRC_DISK: ci-daulet-tokhtarov-8413-clickhouse-data
+CREATION_TIMESTAMP: 2026-12-10T13:32:25.979-08:00
+DISK_SIZE_GB: 10
+STORAGE_BYTES: 95406208
+
+NAME: ci-daulet-tokhtarov-europe-west1-b-20261210223225-7htg6c5o
+SRC_DISK: ci-daulet-tokhtarov-8413-mysql-primary-data
+CREATION_TIMESTAMP: 2026-12-10T14:32:25.952-08:00
+DISK_SIZE_GB: 20
+STORAGE_BYTES: 4795904
+
+NAME: ci-daulet-tokhtarov-europe-west1-b-20261210223225-9005l5qc
+SRC_DISK: ci-daulet-tokhtarov-8413-clickhouse-data
+CREATION_TIMESTAMP: 2026-12-10T14:32:25.949-08:00
+DISK_SIZE_GB: 10
+STORAGE_BYTES: 131001216
+
+NAME: ci-daulet-tokhtarov-europe-west1-c-20261210213225-o8ac4zk0
+SRC_DISK: ci-daulet-tokhtarov-8413-mysql-replica-data
+CREATION_TIMESTAMP: 2026-12-10T13:32:25.966-08:00
+DISK_SIZE_GB: 20
+STORAGE_BYTES: 9254528
+
+NAME: ci-daulet-tokhtarov-europe-west1-c-20261210223225-ixvy1mjq
+SRC_DISK: ci-daulet-tokhtarov-8413-mysql-replica-data
+CREATION_TIMESTAMP: 2026-12-10T14:32:25.995-08:00
+DISK_SIZE_GB: 20
+STORAGE_BYTES: 11389120

@@ -15,8 +15,30 @@ gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-841
        679  2026-12-10T21:10:07Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000007
        241  2026-12-10T21:13:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000008
        241  2026-12-10T21:15:22Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000009
-       201  2026-12-10T20:50:09Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000010
+      1030  2026-12-10T21:20:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000010
+       241  2026-12-10T21:25:06Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000011
+   1957481  2026-12-10T21:30:32Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000012
+   2163290  2026-12-10T21:35:07Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000013
+   3107893  2026-12-10T21:40:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000014
+       241  2026-12-10T21:45:06Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000015
+       241  2026-12-10T21:50:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000016
+       241  2026-12-10T21:55:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000017
+       241  2026-12-10T22:00:06Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000018
+       241  2026-12-10T22:05:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000019
+       241  2026-12-10T22:10:10Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000020
+       589  2026-12-10T22:15:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000021
+     12078  2026-12-10T22:21:58Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000022
+       241  2026-12-10T22:22:01Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000023
+
+gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/:
+       180  2026-12-10T22:20:07Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000001
+       404  2026-12-10T22:20:09Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000002
+       180  2026-12-10T22:20:11Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000003
+      3611  2026-12-10T22:20:13Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000004
+   7119741  2026-12-10T22:20:15Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000005
+       281  2026-12-10T22:25:02Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-replica/binlog.000006
 
 gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/:
        881  2026-12-10T21:13:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T211301Z.sql.gz
-TOTAL: 11 objects, 7019 bytes (6.85kiB)
+    144561  2026-12-10T21:54:40Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T215438Z.sql.gz
+TOTAL: 31 objects, 14520065 bytes (13.85MiB)

@@ -4,8 +4,8 @@ backend: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d
 status:
   healthStatus:
   - healthState: HEALTHY
-    instance: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-agent-lr1n
-    ipAddress: 10.158.16.6
+    instance: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-agent-bz3q
+    ipAddress: 10.158.16.9
     port: 30080
   - healthState: HEALTHY
     instance: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-c/instances/ci-daulet-tokhtarov-8413-agent-nbjt

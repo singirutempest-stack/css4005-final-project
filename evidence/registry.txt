@@ -2,11 +2,32 @@
 Listing items under project project-d5a05d9a-2686-4d39-84a, location europe-west1, repository ci-daulet-tokhtarov-8413.
 
 IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:0170a60eccac3f439d2607acb4d366b6948a1f75288a5cbb01d1fe1e3b2973bf
+TAGS: 
+CREATE_TIME: 2026-12-10T21:42:01
+UPDATE_TIME: 2026-12-10T21:42:01
+SIZE: 116387008
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:027c3a62b546e3db00b902f06fe36f51c4924594ee1a72071cc0798ca3f3e140
+TAGS: 
+CREATE_TIME: 2026-12-10T21:25:06
+UPDATE_TIME: 2026-12-10T21:25:06
+SIZE: 116386388
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
 DIGEST: sha256:04179f043260902589cf410330603fa0e2e6d52f6dfefdf806852d45d2969678
 TAGS: cd1dd16771225858832f940114469be39f2ed1aa
 CREATE_TIME: 2026-12-10T21:07:21
 UPDATE_TIME: 2026-12-10T21:07:21
 SIZE: 
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:0790dc1d0c0e77e6535b75e8150f1924917b43414e0e4b8db02652540671cd39
+TAGS: 
+CREATE_TIME: 2026-12-10T21:25:06
+UPDATE_TIME: 2026-12-10T21:25:06
+SIZE: 1706
 
 IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
 DIGEST: sha256:3b69ca17c60643ce2e72b8994740b3b26a7d27d3408fc796a04c2518d24c1654
@@ -23,11 +44,46 @@ UPDATE_TIME: 2026-12-10T20:53:59
 SIZE: 116380664
 
 IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:42a9152435d8f8c95a6533513faec4bb7d2c92ddf73da58c670fd7f6dc8166a6
+TAGS: e46516a5fc6febddbdbe682b326002882d0ab6c4
+CREATE_TIME: 2026-12-10T21:42:02
+UPDATE_TIME: 2026-12-10T21:42:02
+SIZE: 
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:45035e64a5581606adfd56ae2bbb75a8a333728210f937c39c9b3a7b74f358a1
+TAGS: 
+CREATE_TIME: 2026-12-10T22:12:40
+UPDATE_TIME: 2026-12-10T22:12:40
+SIZE: 1707
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:4c2a2843875b95a58c087bb02d8af2ae32a76464368145c77b4061cdacfd4d4b
+TAGS: 
+CREATE_TIME: 2026-12-10T22:12:40
+UPDATE_TIME: 2026-12-10T22:12:40
+SIZE: 116386505
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
 DIGEST: sha256:4d6d900c5fff8864ca3182a7bfc17dec7727e59d23ec006f06b9c6f2fe107571
 TAGS: 
 CREATE_TIME: 2026-12-10T21:07:21
 UPDATE_TIME: 2026-12-10T21:07:21
 SIZE: 116386282
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:612946abb7b429266f0e9d372e09dc9fe7cf11ba5e9674080f8a550b30081b7a
+TAGS: b2040400dc7123a52218fb1088f1c97d9e4b32cd
+CREATE_TIME: 2026-12-10T21:25:07
+UPDATE_TIME: 2026-12-10T21:25:07
+SIZE: 
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:6771987085c5d502831420a28fe79187ebf21e7195919f323bca5a08b3eaba60
+TAGS: 
+CREATE_TIME: 2026-12-10T21:42:01
+UPDATE_TIME: 2026-12-10T21:42:01
+SIZE: 1707
 
 IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
 DIGEST: sha256:a556a9785718ef4a684a5c8421d3d2c543441c69cb3c4000f7ba5c2287709a77
@@ -49,6 +105,13 @@ TAGS:
 CREATE_TIME: 2026-12-10T20:44:49
 UPDATE_TIME: 2026-12-10T20:44:49
 SIZE: 1707
+
+IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
+DIGEST: sha256:b826c0bf44c1e92b5b6d3e9148a985524e37b709e8935491412e07d5154aa386
+TAGS: 08920646309d177bc9928715cac81f0ea1d50883
+CREATE_TIME: 2026-12-10T22:12:41
+UPDATE_TIME: 2026-12-10T22:12:41
+SIZE: 
 
 IMAGE: europe-west1-docker.pkg.dev/project-d5a05d9a-2686-4d39-84a/ci-daulet-tokhtarov-8413/recipe-book
 DIGEST: sha256:bfbbbcc2e6229c3539fc9e68acacd8f4d69dfb59b1a6855ae69b28d28e8181af

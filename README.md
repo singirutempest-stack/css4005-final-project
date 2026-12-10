@@ -74,7 +74,7 @@ The first apply takes about 10 minutes. VMs keep configuring themselves for anot
 
 ### After the failover drill
 
-The old primary is stopped and the replica is now the writable primary. To get a replica back:
+The old primary is stopped and the replica is now the writable primary. `bash scripts/db-switchback.sh` does everything below in one go: starts the old primary read-only, checks for errant GTIDs and reseeds it from the new primary if needed, makes it a replica, then does a planned switchover back so the roles match Terraform. By hand:
 
 ```bash
 gcloud compute instances start ci-daulet-tokhtarov-8413-mysql-primary --zone europe-west1-b
@@ -85,6 +85,9 @@ gcloud compute ssh ci-daulet-tokhtarov-8413-mysql-primary --zone europe-west1-b 
 If the old primary has transactions the new one never got, replication stops with a GTID error. Then rebuild it from scratch: `terraform -chdir=infra apply -replace='module.database.google_compute_disk.mysql_data["primary"]' -replace='module.database.google_compute_instance.mysql["primary"]'` and run the same CHANGE REPLICATION SOURCE.
 
 ## Lessons learned
+
+- Promote only after fencing. The failover drill stopped the primary with `--async` and promoted the replica 6 s later; the old primary kept taking writes for another 30 s, and 13 acknowledged inserts were lost. Wait for `TERMINATED` (or firewall port 3306) before `STOP REPLICA`.
+- Ubuntu's `mysqld.cnf` is read after `99-*.cnf` files in `mysql.conf.d`, so its `bind-address = 127.0.0.1` wins unless it is commented out.
 
 - A trial project cannot raise its 12 vCPU quota, and every e2 shared-core VM counts as 2 vCPU. The agent machine type was chosen by quota first, price second.
 - MySQL `super_read_only` also blocks `INSTALL COMPONENT`, so the replica has to lift it for one statement.

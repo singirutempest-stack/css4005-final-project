@@ -48,9 +48,10 @@ echo "downtime (T0 -> first successful write): $((T1 - T0)) s  (RTO target 1800 
 FAILED=$(grep -c FAIL "$WLOG" || true)
 echo "writer: $(wc -l < "$WLOG") attempts, $FAILED failed"
 echo "last id acknowledged before failure: $LAST_OK_BEFORE"
-on "$REPLICA" "sudo mysql -N -e 'SELECT id FROM recipes.items'" | tr -d '\r' | sort -n > "$WLOG.db"
-echo "max id now on the new primary: $(tail -1 "$WLOG.db")"
-grep -v FAIL "$WLOG" | awk '{print $3}' | sort -n > "$WLOG.acked"
+on "$REPLICA" "sudo mysql -N -e 'SELECT id FROM recipes.items'" | tr -d '\r' | sort > "$WLOG.db"
+echo "max id now on the new primary: $(sort -n "$WLOG.db" | tail -1)"
+grep -v FAIL "$WLOG" | awk '{print $3}' | sort > "$WLOG.acked"
+# comm needs plain lexical order, not sort -n
 LOST=$(comm -23 "$WLOG.acked" "$WLOG.db" | wc -l)
 echo "acknowledged writes missing after failover: $LOST (RPO target 15 min)"
 echo "log: $OUT"

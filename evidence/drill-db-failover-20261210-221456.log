@@ -1,0 +1,65 @@
+22:14:59 replica ci-daulet-tokhtarov-8413-mysql-replica ip=10.158.32.3
+22:14:59 writer: one recipe per second through the LB
+22:15:14 replication status before:
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+            Executed_Gtid_Set: 08291173-f4dc-11f1-818f-42010a9e2004:1-20619,
+22:15:26 == T0: stopping primary ci-daulet-tokhtarov-8413-mysql-primary (simulated failure)
+Stop instance in progress for [https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/operations/operation-1796940931306-6624ee9e494db-dd158f97-d556c59b].
+Use [gcloud compute operations describe URI] command to check the status of the operation(s).
+22:15:32 promote replica
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+22:15:42 repoint mysql.db.internal -> 10.158.32.3
+NAME: mysql.db.internal.
+TYPE: A
+TTL: 30
+DATA: 10.158.32.3
+22:15:44 restart app pods so connection pools pick up the new address
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+deployment.apps/recipe-book restarted
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+Waiting for deployment "recipe-book" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "recipe-book" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "recipe-book" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "recipe-book" rollout to finish: 1 old replicas are pending termination...
+deployment "recipe-book" successfully rolled out
+22:16:31 wait until writes succeed again
+
+== RESULT
+downtime (T0 -> first successful write): 66 s  (RTO target 1800 s)
+writer: 51 attempts, 1 failed
+last id acknowledged before failure: 20610
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+max id now on the new primary: 20632
+comm: file 2 is not in sorted order
+comm: input is not in sorted order

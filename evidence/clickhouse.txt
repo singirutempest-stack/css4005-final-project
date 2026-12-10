@@ -5,14 +5,15 @@ WARNING:
 To increase the performance of the tunnel, consider installing NumPy. For instructions,
 please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
 
-Warning: Permanently added 'compute.5220547646283233023' (ED25519) to the list of known hosts.
 ● clickhouse-server.service - ClickHouse Server (analytic DBMS for big data)
      Loaded: loaded (/usr/lib/systemd/system/clickhouse-server.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-10 20:18:53 UTC; 56min ago
+     Active: active (running) since Thu 2026-12-10 20:18:53 UTC; 2h 17min ago
    Main PID: 3625 (clickhouse-serv)
-      Tasks: 195 (limit: 1896)
-     Memory: 362.4M (peak: 904.0M)
-        CPU: 7min 42.854s
+      Tasks: 362 (limit: 1896)
+     Memory: 693.4M (peak: 913.0M)
+        CPU: 54min 5.866s
      CGroup: /system.slice/clickhouse-server.service
              ├─3619 clickhouse-watchdog "" "" "" "" "" "" "" --config=/etc/clickhouse-server/config.xml --pid-file=/run/clickhouse-server/clickhouse-server.pid
              └─3625 /usr/bin/clickhouse-server --config=/etc/clickhouse-server/config.xml --pid-file=/run/clickhouse-server/clickhouse-server.pid
+attach	1
+create	10202

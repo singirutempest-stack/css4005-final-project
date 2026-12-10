@@ -5,7 +5,7 @@ WARNING:
 To increase the performance of the tunnel, consider installing NumPy. For instructions,
 please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
 
-NAME                                  STATUS   ROLES                  AGE   VERSION         INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION   CONTAINER-RUNTIME            ZONE
-ci-daulet-tokhtarov-8413-agent-lr1n   Ready    <none>                 36m   v1.31.14+k3s1   10.158.16.6   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-b
-ci-daulet-tokhtarov-8413-agent-nbjt   Ready    <none>                 36m   v1.31.14+k3s1   10.158.16.5   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-c
-ci-daulet-tokhtarov-8413-k3s-server   Ready    control-plane,master   37m   v1.31.14+k3s1   10.158.16.2   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-b
+NAME                                  STATUS   ROLES                  AGE    VERSION         INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION   CONTAINER-RUNTIME            ZONE
+ci-daulet-tokhtarov-8413-agent-bz3q   Ready    <none>                 49m    v1.31.14+k3s1   10.158.16.9   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-b
+ci-daulet-tokhtarov-8413-agent-nbjt   Ready    <none>                 117m   v1.31.14+k3s1   10.158.16.5   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-c
+ci-daulet-tokhtarov-8413-k3s-server   Ready    control-plane,master   117m   v1.31.14+k3s1   10.158.16.2   <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-gcp   containerd://2.1.5-k3s1.32   europe-west1-b

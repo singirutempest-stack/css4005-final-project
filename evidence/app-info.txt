@@ -1,2 +1,2 @@
 == curl -sk https://136.82.179.157/info
-{"app":"recipe-book","owner":"Tokhtarov Daulet (ci-daulet-tokhtarov-8413)","version":"cd1dd16771225858832f940114469be39f2ed1aa","git_sha":"cd1dd16771225858832f940114469be39f2ed1aa","hostname":"recipe-book-847fbcccc5-gqgr9","db_engine":"mysql","storage_backend":"gcs","analytics":true}
+{"app":"recipe-book","owner":"Tokhtarov Daulet (ci-daulet-tokhtarov-8413)","version":"08920646309d177bc9928715cac81f0ea1d50883","git_sha":"08920646309d177bc9928715cac81f0ea1d50883","hostname":"recipe-book-f67dd546c-ckkxx","db_engine":"mysql","storage_backend":"gcs","analytics":true}

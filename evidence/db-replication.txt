@@ -11,11 +11,11 @@ please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the
                   Source_User: repl
                   Source_Port: 3306
                 Connect_Retry: 10
-              Source_Log_File: binlog.000009
+              Source_Log_File: binlog.000003
           Read_Source_Log_Pos: 197
-               Relay_Log_File: relay-bin.000013
+               Relay_Log_File: relay-bin.000004
                 Relay_Log_Pos: 407
-        Relay_Source_Log_File: binlog.000009
+        Relay_Source_Log_File: binlog.000003
            Replica_IO_Running: Yes
           Replica_SQL_Running: Yes
               Replicate_Do_DB: 
@@ -57,8 +57,9 @@ Source_SSL_Verify_Server_Cert: No
      Last_SQL_Error_Timestamp: 
                Source_SSL_Crl: 
            Source_SSL_Crlpath: 
-           Retrieved_Gtid_Set: 08291173-f4dc-11f1-818f-42010a9e2004:1-12
-            Executed_Gtid_Set: 08291173-f4dc-11f1-818f-42010a9e2004:1-12
+           Retrieved_Gtid_Set: 08291173-f4dc-11f1-818f-42010a9e2004:20629
+            Executed_Gtid_Set: 08291173-f4dc-11f1-818f-42010a9e2004:1-20629,
+152dc5f8-f4dc-11f1-93d4-42010a9e2003:1-20
                 Auto_Position: 1
          Replicate_Rewrite_DB: 
                  Channel_Name: 

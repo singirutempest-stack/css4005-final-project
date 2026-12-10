@@ -1,0 +1,9 @@
+22:20:59 1. start the old primary and make it read-only
+Starting instance(s) ci-daulet-tokhtarov-8413-mysql-primary...
+........done.
+Updated [https://compute.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-mysql-primary].
+Instance internal IP is 10.158.32.4
+22:23:19 2. errant transaction check (old primary must be a subset of the new one)
+old primary: 08291173-f4dc-11f1-818f-42010a9e2004:1-20641
+new primary: 08291173-f4dc-11f1-818f-42010a9e2004:1-20628,\n152dc5f8-f4dc-11f1-93d4-42010a9e2003:1-19
+old primary has transactions the new one never got (writes acknowledged after the promotion):

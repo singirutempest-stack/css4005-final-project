@@ -7,36 +7,35 @@ please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the
 
 ● mysql.service - MySQL Community Server
      Loaded: loaded (/usr/lib/systemd/system/mysql.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-10 21:03:35 UTC; 11min ago
-    Process: 4803 ExecStartPre=/usr/share/mysql/mysql-systemd-start pre (code=exited, status=0/SUCCESS)
-   Main PID: 4813 (mysqld)
+     Active: active (running) since Thu 2026-12-10 22:22:09 UTC; 13min ago
+   Main PID: 1692 (mysqld)
      Status: "Server is operational"
-      Tasks: 40 (limit: 1896)
-     Memory: 410.8M (peak: 414.0M)
-        CPU: 10.313s
+      Tasks: 39 (limit: 1896)
+     Memory: 496.6M (peak: 496.8M)
+        CPU: 9.005s
      CGroup: /system.slice/mysql.service
-             └─4813 /usr/sbin/mysqld
+             └─1692 /usr/sbin/mysqld
 
-Dec 10 21:03:34 ci-daulet-tokhtarov-8413-mysql-primary systemd[1]: Starting mysql.service - MySQL Community Server...
-Dec 10 21:03:35 ci-daulet-tokhtarov-8413-mysql-primary systemd[1]: Started mysql.service - MySQL Community Server.
+Dec 10 22:22:08 ci-daulet-tokhtarov-8413-mysql-primary systemd[1]: Starting mysql.service - MySQL Community Server...
+Dec 10 22:22:09 ci-daulet-tokhtarov-8413-mysql-primary systemd[1]: Started mysql.service - MySQL Community Server.
 Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess                                                 
-udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=374,fd=16))              
-udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=374,fd=14))              
-udp   UNCONN 0      0      10.158.32.4%ens4:68         0.0.0.0:*    users:(("systemd-network",pid=569,fd=21))              
-udp   UNCONN 0      0             127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=958,fd=5))                       
-udp   UNCONN 0      0                 [::1]:323           [::]:*    users:(("chronyd",pid=958,fd=6))                       
-tcp   LISTEN 0      200             0.0.0.0:3306       0.0.0.0:*    users:(("mysqld",pid=4813,fd=18))                      
-tcp   LISTEN 0      4096            0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1072,fd=3),("systemd",pid=1,fd=190))
-tcp   LISTEN 0      128             0.0.0.0:20202      0.0.0.0:*    users:(("fluent-bit",pid=4299,fd=260))                 
-tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=374,fd=17))              
-tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=374,fd=15))              
-tcp   LISTEN 0      4096               [::]:22            [::]:*    users:(("sshd",pid=1072,fd=4),("systemd",pid=1,fd=191))
-tcp   LISTEN 0      4096                  *:20201            *:*    users:(("otelopscol",pid=4321,fd=3))                   
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=393,fd=16))              
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=393,fd=14))              
+udp   UNCONN 0      0      10.158.32.4%ens4:68         0.0.0.0:*    users:(("systemd-network",pid=542,fd=21))              
+udp   UNCONN 0      0             127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=714,fd=5))                       
+udp   UNCONN 0      0                 [::1]:323           [::]:*    users:(("chronyd",pid=714,fd=6))                       
+tcp   LISTEN 0      4096            0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1106,fd=3),("systemd",pid=1,fd=204))
+tcp   LISTEN 0      200             0.0.0.0:3306       0.0.0.0:*    users:(("mysqld",pid=1692,fd=18))                      
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=393,fd=17))              
+tcp   LISTEN 0      128             0.0.0.0:20202      0.0.0.0:*    users:(("fluent-bit",pid=1887,fd=262))                 
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=393,fd=15))              
+tcp   LISTEN 0      4096               [::]:22            [::]:*    users:(("sshd",pid=1106,fd=4),("systemd",pid=1,fd=205))
+tcp   LISTEN 0      4096                  *:20201            *:*    users:(("otelopscol",pid=1910,fd=3))                   
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/sdb         20G  193M   20G   1% /var/lib/mysql
-NEXT                            LEFT LAST                              PASSED UNIT                      ACTIVATES
-Thu 2026-12-10 21:15:00 UTC       2s Thu 2026-12-10 21:10:06 UTC 4min 51s ago mysql-backup-binlog.timer mysql-backup-binlog.service
-Fri 2026-12-11 00:10:00 UTC 2h 55min -                                      - mysql-backup-full.timer   mysql-backup-full.service
+/dev/sdb         20G  202M   20G   2% /var/lib/mysql
+NEXT                            LEFT LAST                         PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 22:40:00 UTC 4min 36s Thu 2026-12-10 22:35:01 UTC 21s ago mysql-backup-binlog.timer mysql-backup-binlog.service
+Fri 2026-12-11 00:10:00 UTC 1h 34min Thu 2026-12-10 20:59:40 UTC       - mysql-backup-full.timer   mysql-backup-full.service
 
 2 timers listed.
 Pass --all to see loaded but inactive timers, too.
