@@ -36,9 +36,6 @@ node-label:
 # control plane only: app pods go to the autoscaled agents
 node-taint:
   - CriticalAddonsOnly=true:NoExecute
-kubelet-arg:
-  - shutdown-grace-period=30s
-  - shutdown-grace-period-critical-pods=10s
 EOF
 
 # Traefik (k3s built-in ingress) as a NodePort on 30080: the cloud LB targets it.

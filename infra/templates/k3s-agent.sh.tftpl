@@ -28,9 +28,6 @@ node-ip: $IP
 node-label:
   - topology.kubernetes.io/zone=$ZONE
   - topology.kubernetes.io/region=${region}
-kubelet-arg:
-  - shutdown-grace-period=30s
-  - shutdown-grace-period-critical-pods=10s
 EOF
 
 # wait for the API server (first boot of the whole platform)

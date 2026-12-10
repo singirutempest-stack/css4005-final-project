@@ -177,16 +177,16 @@ locals {
   # helper: one line chart tile
   tile = {
     for k, v in {
-      lb_requests  = { t = "LB requests/s by response class", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/request_count\"", a = "ALIGN_RATE", r = "REDUCE_SUM", g = ["metric.label.response_code_class"] }
-      lb_5xx       = { t = "LB 5xx per minute", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/request_count\" AND metric.label.response_code_class=500", a = "ALIGN_DELTA", r = "REDUCE_SUM", g = [] }
-      lb_p95       = { t = "LB latency p95 (ms)", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/total_latencies\"", a = "ALIGN_DELTA", r = "REDUCE_PERCENTILE_95", g = [] }
-      vm_cpu       = { t = "VM CPU utilization", f = "${local.vm_filter} AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
-      vm_mem       = { t = "VM memory used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/memory/percent_used\" AND metric.label.state=\"used\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
-      mig_size     = { t = "k3s agents in the MIG", f = "resource.type=\"instance_group\" AND resource.label.instance_group_name=\"${var.mig_name}\" AND metric.type=\"compute.googleapis.com/instance_group/size\"", a = "ALIGN_MEAN", r = "REDUCE_SUM", g = [] }
-      mysql_lag    = { t = "MySQL replica lag (s)", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.replica.time_behind_source\"", a = "ALIGN_MAX", r = "REDUCE_NONE", g = [] }
-      mysql_conn   = { t = "MySQL threads connected", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.threads\" AND metric.label.kind=\"connected\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
-      disk_used    = { t = "Disk used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/disk/percent_used\" AND metric.label.state=\"used\" AND NOT metric.label.device = starts_with(\"/dev/loop\")", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
-    } : k => {
+      lb_requests = { t = "LB requests/s by response class", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/request_count\"", a = "ALIGN_RATE", r = "REDUCE_SUM", g = ["metric.label.response_code_class"] }
+      lb_5xx      = { t = "LB 5xx per minute", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/request_count\" AND metric.label.response_code_class=500", a = "ALIGN_DELTA", r = "REDUCE_SUM", g = [] }
+      lb_p95      = { t = "LB latency p95 (ms)", f = "${local.lb_filter} AND metric.type=\"loadbalancing.googleapis.com/https/total_latencies\"", a = "ALIGN_DELTA", r = "REDUCE_PERCENTILE_95", g = [] }
+      vm_cpu      = { t = "VM CPU utilization", f = "${local.vm_filter} AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
+      vm_mem      = { t = "VM memory used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/memory/percent_used\" AND metric.label.state=\"used\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
+      mig_size    = { t = "k3s agents in the MIG", f = "resource.type=\"instance_group\" AND resource.label.instance_group_name=\"${var.mig_name}\" AND metric.type=\"compute.googleapis.com/instance_group/size\"", a = "ALIGN_MEAN", r = "REDUCE_SUM", g = [] }
+      mysql_lag   = { t = "MySQL replica lag (s)", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.replica.time_behind_source\"", a = "ALIGN_MAX", r = "REDUCE_NONE", g = [] }
+      mysql_conn  = { t = "MySQL threads connected", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.threads\" AND metric.label.kind=\"connected\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
+      disk_used   = { t = "Disk used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/disk/percent_used\" AND metric.label.state=\"used\" AND NOT metric.label.device = starts_with(\"/dev/loop\")", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
+      } : k => {
       title = v.t
       xyChart = {
         dataSets = [{

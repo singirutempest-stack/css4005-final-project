@@ -156,7 +156,7 @@ resource "google_compute_region_instance_group_manager" "agents" {
 
   auto_healing_policies {
     health_check      = google_compute_health_check.kubelet.id
-    initial_delay_sec = 300
+    initial_delay_sec = 900 # first boot waits for the k3s server
   }
 
   update_policy {
