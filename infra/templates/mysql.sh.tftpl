@@ -55,6 +55,9 @@ fetch "${secret_repl}"    repl
 fetch "${secret_monitor}" monitor
 
 # ---------- 4. server config ----------
+# mysql.conf.d is read in alphabetical order, so Ubuntu's mysqld.cnf comes after 99-platform.cnf
+# and its bind-address = 127.0.0.1 would win. Comment it out.
+sed -i 's/^\(mysqlx-\)\?bind-address/# &/' /etc/mysql/mysql.conf.d/mysqld.cnf
 cat > /etc/mysql/mysql.conf.d/99-platform.cnf <<EOF
 [mysqld]
 bind-address              = 0.0.0.0
