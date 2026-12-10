@@ -160,7 +160,7 @@ resource "google_monitoring_alert_policy" "disk" {
   conditions {
     display_name = "disk used percent"
     condition_threshold {
-      filter          = "${local.vm_filter} AND metric.type = \"agent.googleapis.com/disk/percent_used\" AND metric.label.state = \"used\""
+      filter          = "${local.vm_filter} AND metric.type = \"agent.googleapis.com/disk/percent_used\" AND metric.label.state = \"used\" AND NOT metric.label.device = starts_with(\"/dev/loop\")"
       comparison      = "COMPARISON_GT"
       threshold_value = 80
       duration        = "300s"
@@ -185,7 +185,7 @@ locals {
       mig_size     = { t = "k3s agents in the MIG", f = "resource.type=\"instance_group\" AND resource.label.instance_group_name=\"${var.mig_name}\" AND metric.type=\"compute.googleapis.com/instance_group/size\"", a = "ALIGN_MEAN", r = "REDUCE_SUM", g = [] }
       mysql_lag    = { t = "MySQL replica lag (s)", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.replica.time_behind_source\"", a = "ALIGN_MAX", r = "REDUCE_NONE", g = [] }
       mysql_conn   = { t = "MySQL threads connected", f = "${local.vm_filter} AND metric.type=\"workload.googleapis.com/mysql.threads\" AND metric.label.kind=\"connected\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
-      disk_used    = { t = "Disk used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/disk/percent_used\" AND metric.label.state=\"used\"", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
+      disk_used    = { t = "Disk used %", f = "${local.vm_filter} AND metric.type=\"agent.googleapis.com/disk/percent_used\" AND metric.label.state=\"used\" AND NOT metric.label.device = starts_with(\"/dev/loop\")", a = "ALIGN_MEAN", r = "REDUCE_NONE", g = [] }
     } : k => {
       title = v.t
       xyChart = {
