@@ -86,3 +86,23 @@ def test_secrets_from_files(tmp_path, monkeypatch):
     assert s.secret_key == GOOD_KEY
     assert s.db_url == "postgresql+psycopg://app_rw:p%40ss%2Fword@db:5432/campus"
     assert s.db_engine == "postgresql"
+
+
+def test_password_symbol_optional():
+    # variant: min length 14, symbol not required
+    r = check_password("RecipeBook2026Long", min_length=14, require_symbol=False)
+    assert r["ok"] is True and r["rules"]["has_symbol"] is True
+    assert check_password("RecipeBook2026Long", min_length=14)["rules"]["has_symbol"] is False
+    assert check_password("Short2026Ab", min_length=14, require_symbol=False)["ok"] is False
+
+
+def test_signed_url_needs_cloud_backend(client):
+    item = client.post("/api/items", json={"title": "Borscht"}).json()
+    client.post(f"/api/items/{item['id']}/attachment", files={"file": ("r.txt", b"beets", "text/plain")})
+    r = client.get(f"/api/items/{item['id']}/attachment/url")
+    assert r.status_code == 501
+
+
+def test_request_id_from_lb_trace(client):
+    r = client.get("/healthz", headers={"x-cloud-trace-context": "105445aa7843bc8bf206b12000100000/1;o=1"})
+    assert r.headers["x-request-id"] == "105445aa7843bc8bf206b12000100000"

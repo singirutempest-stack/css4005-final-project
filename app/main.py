@@ -77,7 +77,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def observe(request: Request, call_next):
-        request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
+        # Google Cloud Load Balancer adds X-Cloud-Trace-Context: TRACE_ID/SPAN;o=1 and writes the
+        # same TRACE_ID into its request log, so one id follows a request from LB log to app log.
+        trace = request.headers.get("x-cloud-trace-context", "").split("/", 1)[0]
+        request_id = request.headers.get("x-request-id") or trace or uuid.uuid4().hex[:16]
         start = time.perf_counter()
         status = 500
         try:
@@ -210,9 +213,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             headers = {"content-disposition": f'attachment; filename="{item.attachment_name}"'}
             return Response(data, media_type=item.attachment_type or "application/octet-stream", headers=headers)
 
+    @app.get("/api/items/{item_id}/attachment/url")
+    def download_url(item_id: int):
+        """Short-lived signed URL so large files go straight from the bucket to the client."""
+        with db.session() as s:
+            item = get_or_404(s, item_id)
+            if not item.attachment_key:
+                raise HTTPException(404, "no attachment")
+            if not hasattr(storage, "signed_url"):
+                raise HTTPException(501, "signed URLs need STORAGE_BACKEND=s3 or gcs")
+            url = storage.signed_url(item.attachment_key, settings.signed_url_ttl, item.attachment_name)
+            return {"url": url, "expires_in": settings.signed_url_ttl}
+
     @app.post("/api/admin/check-password")
     def password_policy(body: PasswordIn):
-        return check_password(body.password, settings.password_min_length)
+        return check_password(body.password, settings.password_min_length, settings.password_require_symbol)
 
     return app
 

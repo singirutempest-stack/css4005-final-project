@@ -1,0 +1,203 @@
+# recipe-book on k3s. Applied by deploy/deploy.sh (CI) after the Secret is built
+# from Secret Manager. __IMAGE__, __GIT_SHA__ and __BUCKET__ are filled at deploy time.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: recipe
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: recipe-book-config
+  namespace: recipe
+data:
+  APP_NAME: "recipe-book"
+  APP_OWNER: "Tokhtarov Daulet (ci-daulet-tokhtarov-8413)"
+  # password is filled in by the app from DB_PASSWORD_FILE; hostname moves on failover
+  DB_URL: "mysql+pymysql://app_rw:${DB_PASSWORD}@mysql.db.internal:3306/recipes"
+  STORAGE_BACKEND: "gcs"
+  BUCKET: "__BUCKET__"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+  PASSWORD_MIN_LENGTH: "14"
+  PASSWORD_REQUIRE_SYMBOL: "false"
+  SIGNED_URL_TTL: "300"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recipe-book
+  namespace: recipe
+  labels: { app: recipe-book }
+  annotations:
+    kubernetes.io/change-cause: "deploy __GIT_SHA__"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels: { app: recipe-book }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # never drop below the current ready count
+      maxSurge: 1
+  minReadySeconds: 5
+  template:
+    metadata:
+      labels: { app: recipe-book }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+        platform/secret-hash: "__SECRET_HASH__"
+    spec:
+      imagePullSecrets:
+        - name: ar-pull
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor   # cordoned / NotReady nodes do not count as a zone (zone drill)
+          labelSelector:
+            matchLabels: { app: recipe-book }
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: recipe-book }
+      containers:
+        - name: app
+          image: __IMAGE__
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: recipe-book-config
+          env:
+            - name: GIT_SHA
+              value: "__GIT_SHA__"
+            - name: APP_VERSION
+              value: "__GIT_SHA__"
+            - name: DB_PASSWORD_FILE
+              value: /run/secrets/app/DB_PASSWORD
+            - name: SECRET_KEY_FILE
+              value: /run/secrets/app/SECRET_KEY
+            - name: CLICKHOUSE_URL_FILE
+              value: /run/secrets/app/CLICKHOUSE_URL
+          resources:
+            requests: { cpu: 100m, memory: 160Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 2
+          lifecycle:
+            # keep serving while the endpoint is removed from Traefik: zero failed requests on rollout
+            preStop:
+              exec:
+                command: ["sleep", "10"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/app
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: secrets
+          secret:
+            secretName: recipe-book-secrets
+            defaultMode: 0440   # root:10001, so only the app group can read
+        - name: tmp
+          emptyDir: { sizeLimit: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: recipe-book
+  namespace: recipe
+spec:
+  selector: { app: recipe-book }
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: recipe-book
+  namespace: recipe
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: recipe-book
+                port: { name: http }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: recipe-book
+  namespace: recipe
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: recipe-book
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60   # variant hpa_cpu_target
+  behavior:
+    # spiky traffic: react in seconds, give capacity back slowly
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - { type: Percent, value: 100, periodSeconds: 15 }
+    scaleDown:
+      stabilizationWindowSeconds: 180
+      policies:
+        - { type: Pods, value: 1, periodSeconds: 60 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: recipe-book
+  namespace: recipe
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: recipe-book }

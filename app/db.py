@@ -25,6 +25,7 @@ class Item(Base):
 
 class Database:
     def __init__(self, url: str):
+        # 9 pods max (HPA 8 + surge 1) x 15 (pool 5 + overflow 10) = 135 < app_rw limit 150
         kwargs = {"pool_pre_ping": True}
         if url.startswith("sqlite"):
             kwargs = {"connect_args": {"check_same_thread": False}, "poolclass": StaticPool}

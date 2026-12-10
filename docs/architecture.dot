@@ -1,0 +1,55 @@
+digraph G {
+  rankdir=LR; compound=true; fontname="Helvetica"; fontsize=11;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  user [label="Users\n(internet)", shape=ellipse, fillcolor="#eef3fb"];
+  gh [label="GitHub Actions\nlint, test, gitleaks,\nTrivy, build, push, deploy", fillcolor="#f5f5f5"];
+
+  subgraph cluster_gcp {
+    label="GCP project, region europe-west1  |  prefix ci-daulet-tokhtarov-8413"; style="rounded"; color="#888888"; fontsize=12;
+    lb [label="Global external ALB\n80 -> 443 redirect\nmanaged cert (nip.io) + self-signed\nhealth check /readyz :30080", fillcolor="#e8f4ea"];
+    wif [label="Workload Identity\nFederation", fillcolor="#f5f5f5"];
+    ar [label="Artifact Registry\nimmutable SHA tags", fillcolor="#fdf6e3"];
+    sm [label="Secret Manager\nDB passwords, SECRET_KEY,\nk3s token, ClickHouse", fillcolor="#fdf6e3"];
+    gcs [label="GCS bucket ...-files\nversioning, lifecycle,\npublic access prevention\nitems/  backups/", fillcolor="#fdf6e3"];
+    mon [label="Cloud Monitoring + Logging\n6 alerts, dashboard, budget 40 USD\nOps Agent on every VM", fillcolor="#f3eefb"];
+    dns [label="Cloud DNS private zone\nmysql.db.internal\nclickhouse.db.internal", fillcolor="#fdf6e3"];
+    nat [label="Cloud Router + Cloud NAT\n(regional, one for both zones)", fillcolor="#eef3fb"];
+
+    subgraph cluster_vpc {
+      label="VPC ci-daulet-tokhtarov-8413-vpc  10.158.0.0/16"; style="rounded,dashed"; color="#3366aa";
+      pub [label="public subnet 10.158.0.0/20\n(no VMs, LB lives on Google front ends)", fillcolor="#f0f0f0"];
+      subgraph cluster_app {
+        label="app subnet 10.158.16.0/20"; style="rounded"; color="#2e7d32";
+        subgraph cluster_appb { label="zone europe-west1-b"; color="#bbbbbb";
+          srv [label="k3s server (e2-small)\ncontrol plane, Traefik", fillcolor="#e8f4ea"];
+          a1 [label="k3s agent (Spot n1-standard-1)\nrecipe-book pods", fillcolor="#e8f4ea"]; }
+        subgraph cluster_appc { label="zone europe-west1-c"; color="#bbbbbb";
+          a2 [label="k3s agent (Spot n1-standard-1)\nrecipe-book pods", fillcolor="#e8f4ea"]; }
+      }
+      subgraph cluster_db {
+        label="db subnet 10.158.32.0/20  (+ deny-by-default firewall policy)"; style="rounded"; color="#b71c1c";
+        subgraph cluster_dbb { label="zone europe-west1-b"; color="#bbbbbb";
+          pri [label="MySQL 8 primary\ndata disk + hourly snapshots", fillcolor="#fbeaea"];
+          ch [label="ClickHouse\nanalytics events", fillcolor="#fbeaea"]; }
+        subgraph cluster_dbc { label="zone europe-west1-c"; color="#bbbbbb";
+          rep [label="MySQL 8 replica\nGTID async, read only", fillcolor="#fbeaea"]; }
+      }
+    }
+  }
+  user -> lb [label="HTTPS 443"];
+  lb -> a1 [label="NodePort 30080"]; lb -> a2;
+  a1 -> srv [label="6443", style=dashed]; a2 -> srv [style=dashed];
+  a1 -> pri [label="3306 via mysql.db.internal"]; a2 -> pri;
+  a1 -> ch [label="8123"];
+  pri -> rep [label="binlog replication"];
+  pri -> gcs [label="dump 6 h, binlogs 5 min"];
+  a1 -> gcs [label="attachments, signed URLs"];
+  srv -> sm [label="token, secrets at boot/deploy", style=dashed];
+  srv -> ar [label="pull (node SA)", style=dashed];
+  gh -> wif -> ar [label="push"];
+  gh -> srv [label="IAP SSH deploy", style=dashed];
+  srv -> nat [style=dotted, arrowhead=none];
+  pri -> mon [style=dotted]; a2 -> mon [style=dotted];
+}

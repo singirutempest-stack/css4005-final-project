@@ -1,0 +1,169 @@
+#!/bin/bash
+# k3s server (control plane) for recipe-book. Rendered by Terraform, idempotent.
+# The join token comes from Secret Manager at boot; it is never in metadata or git.
+set -euo pipefail
+exec > >(tee -a /var/log/platform-startup.log) 2>&1
+echo "== startup $(date -Is) k3s-server"
+export DEBIAN_FRONTEND=noninteractive
+GCLOUD=/snap/bin/gcloud
+MD=http://metadata.google.internal/computeMetadata/v1
+ZONE=$(curl -s -H Metadata-Flavor:Google $MD/instance/zone | awk -F/ '{print $NF}')
+
+apt-get update -q
+apt-get install -yq jq unattended-upgrades
+if [ ! -x /opt/google-cloud-ops-agent/libexec/google_cloud_ops_agent_engine ]; then
+  curl -sSO https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh
+  bash add-google-cloud-ops-agent-repo.sh --also-install
+fi
+
+# ---------- token from Secret Manager -> root-only file ----------
+install -d -m 0700 /etc/rancher/k3s
+( umask 077; $GCLOUD secrets versions access latest --secret="${token_secret}" > /etc/rancher/k3s/cluster-token )
+chmod 0400 /etc/rancher/k3s/cluster-token
+
+# ---------- k3s config ----------
+cat > /etc/rancher/k3s/config.yaml <<EOF
+token-file: /etc/rancher/k3s/cluster-token
+node-ip: ${server_ip}
+advertise-address: ${server_ip}
+tls-san: [${server_ip}]
+write-kubeconfig-mode: "0600"
+secrets-encryption: true
+disable: [servicelb]
+node-label:
+  - topology.kubernetes.io/zone=$ZONE
+  - topology.kubernetes.io/region=${region}
+# control plane only: app pods go to the autoscaled agents
+node-taint:
+  - CriticalAddonsOnly=true:NoExecute
+kubelet-arg:
+  - shutdown-grace-period=30s
+  - shutdown-grace-period-critical-pods=10s
+EOF
+
+# Traefik (k3s built-in ingress) as a NodePort on 30080: the cloud LB targets it.
+mkdir -p /var/lib/rancher/k3s/server/manifests
+cat > /var/lib/rancher/k3s/server/manifests/traefik-config.yaml <<'EOF'
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    deployment:
+      replicas: 2
+    tolerations:
+      - key: CriticalAddonsOnly
+        operator: Exists
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: traefik
+    service:
+      type: NodePort
+    ports:
+      web:
+        nodePort: 30080
+      websecure:
+        expose:
+          default: false
+    logs:
+      access:
+        enabled: true
+        format: json
+EOF
+
+if ! systemctl is-active --quiet k3s; then
+  curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL="${k3s_channel}" sh -s - server
+fi
+for _ in $(seq 1 90); do k3s kubectl get nodes >/dev/null 2>&1 && break; sleep 2; done
+k3s kubectl create namespace recipe --dry-run=client -o yaml | k3s kubectl apply -f -
+
+# ---------- Artifact Registry pull secret, refreshed every 30 min ----------
+# Built from the node SA token on the metadata server; never stored in git.
+cat > /usr/local/bin/ar-pull-secret.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+TOKEN=$(curl -s -H Metadata-Flavor:Google http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token | jq -r .access_token)
+k3s kubectl -n recipe create secret docker-registry ar-pull \
+  --docker-server=__REGISTRY__ --docker-username=oauth2accesstoken --docker-password="$TOKEN" \
+  --dry-run=client -o yaml | k3s kubectl apply -f - >/dev/null
+echo "ar-pull refreshed"
+EOF
+sed -i "s|__REGISTRY__|${registry_host}|" /usr/local/bin/ar-pull-secret.sh
+chmod 0700 /usr/local/bin/ar-pull-secret.sh
+
+# ---------- remove nodes that have been NotReady > 10 min (scale-in, spot preemption) ----------
+cat > /usr/local/bin/k3s-node-gc.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+NOW=$(date +%s)
+k3s kubectl get nodes -o json | jq -r '.items[] | select(.spec.taints==null or (.spec.taints|map(.key)|index("CriticalAddonsOnly")|not)) |
+  [.metadata.name, (.status.conditions[]|select(.type=="Ready")|.status+" "+.lastTransitionTime)] | @tsv' |
+while IFS=$'\t' read -r name cond; do
+  status=$${cond%% *}; since=$(date -d "$${cond#* }" +%s)
+  if [ "$status" != True ] && [ $((NOW - since)) -gt 600 ]; then
+    echo "deleting stale node $name"; k3s kubectl delete node "$name" --wait=false
+  fi
+done
+EOF
+chmod 0700 /usr/local/bin/k3s-node-gc.sh
+
+for unit in ar-pull-secret:30min k3s-node-gc:5min; do
+  name=$${unit%%:*}; every=$${unit#*:}
+  cat > /etc/systemd/system/$name.service <<EOF
+[Unit]
+Description=$name
+After=k3s.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/$name.sh
+EOF
+  cat > /etc/systemd/system/$name.timer <<EOF
+[Unit]
+Description=$name every $every
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=$every
+[Install]
+WantedBy=timers.target
+EOF
+done
+systemctl daemon-reload
+systemctl enable --now ar-pull-secret.timer k3s-node-gc.timer
+/usr/local/bin/ar-pull-secret.sh
+
+# ---------- Ops Agent: k3s + pod JSON logs to Cloud Logging ----------
+cat > /etc/google-cloud-ops-agent/config.yaml <<'EOF'
+logging:
+  receivers:
+    pods:
+      type: files
+      include_paths: [/var/log/pods/*/*/*.log]
+      record_log_file_path: true
+    k3s:
+      type: systemd_journald
+    platform_startup:
+      type: files
+      include_paths: [/var/log/platform-startup.log]
+  processors:
+    cri:
+      type: parse_regex
+      regex: '^(?<time>[^ ]+) (?<stream>stdout|stderr) (?<flags>[^ ]*) (?<log>.*)$'
+    app_json:
+      type: parse_json
+      field: log
+  service:
+    pipelines:
+      pods:
+        receivers: [pods]
+        processors: [cri, app_json]
+      system:
+        receivers: [k3s, platform_startup]
+EOF
+systemctl restart google-cloud-ops-agent
+echo "== done $(date -Is)"

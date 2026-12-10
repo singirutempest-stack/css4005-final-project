@@ -1,0 +1,69 @@
+#!/bin/bash
+# k3s agent for recipe-book. Every VM of the managed instance group runs this at boot
+# and joins the cluster on its own. Token from Secret Manager, never hard-coded.
+set -euo pipefail
+exec > >(tee -a /var/log/platform-startup.log) 2>&1
+echo "== startup $(date -Is) k3s-agent"
+export DEBIAN_FRONTEND=noninteractive
+GCLOUD=/snap/bin/gcloud
+MD=http://metadata.google.internal/computeMetadata/v1
+ZONE=$(curl -s -H Metadata-Flavor:Google $MD/instance/zone | awk -F/ '{print $NF}')
+IP=$(curl -s -H Metadata-Flavor:Google $MD/instance/network-interfaces/0/ip)
+
+apt-get update -q
+apt-get install -yq unattended-upgrades
+if [ ! -x /opt/google-cloud-ops-agent/libexec/google_cloud_ops_agent_engine ]; then
+  curl -sSO https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh
+  bash add-google-cloud-ops-agent-repo.sh --also-install
+fi
+
+install -d -m 0700 /etc/rancher/k3s
+( umask 077; $GCLOUD secrets versions access latest --secret="${token_secret}" > /etc/rancher/k3s/cluster-token )
+chmod 0400 /etc/rancher/k3s/cluster-token
+
+cat > /etc/rancher/k3s/config.yaml <<EOF
+server: https://${server_ip}:6443
+token-file: /etc/rancher/k3s/cluster-token
+node-ip: $IP
+node-label:
+  - topology.kubernetes.io/zone=$ZONE
+  - topology.kubernetes.io/region=${region}
+kubelet-arg:
+  - shutdown-grace-period=30s
+  - shutdown-grace-period-critical-pods=10s
+EOF
+
+# wait for the API server (first boot of the whole platform)
+for _ in $(seq 1 90); do curl -sk https://${server_ip}:6443/ping >/dev/null && break; sleep 10; done
+
+if ! systemctl is-active --quiet k3s-agent; then
+  curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL="${k3s_channel}" K3S_URL="https://${server_ip}:6443" sh -s - agent
+fi
+
+cat > /etc/google-cloud-ops-agent/config.yaml <<'EOF'
+logging:
+  receivers:
+    pods:
+      type: files
+      include_paths: [/var/log/pods/*/*/*.log]
+      record_log_file_path: true
+    platform_startup:
+      type: files
+      include_paths: [/var/log/platform-startup.log]
+  processors:
+    cri:
+      type: parse_regex
+      regex: '^(?<time>[^ ]+) (?<stream>stdout|stderr) (?<flags>[^ ]*) (?<log>.*)$'
+    app_json:
+      type: parse_json
+      field: log
+  service:
+    pipelines:
+      pods:
+        receivers: [pods]
+        processors: [cri, app_json]
+      system:
+        receivers: [platform_startup]
+EOF
+systemctl restart google-cloud-ops-agent
+echo "== done $(date -Is)"

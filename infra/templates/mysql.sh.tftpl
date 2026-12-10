@@ -1,0 +1,247 @@
+#!/bin/bash
+# MySQL ${role} for recipe-book. Rendered by Terraform, runs on every boot, idempotent.
+# No secrets here: passwords are read from Secret Manager with the VM's service account.
+set -euo pipefail
+exec > >(tee -a /var/log/platform-startup.log) 2>&1
+echo "== startup $(date -Is) role=${role}"
+
+ROLE="${role}"
+DATADIR=/var/lib/mysql
+SECRETS_DIR=/etc/mysql/platform-secrets
+BUCKET="${bucket}"
+DB="${database}"
+GCLOUD=/snap/bin/gcloud
+export DEBIAN_FRONTEND=noninteractive
+
+# ---------- 1. data disk (separate from the OS disk) ----------
+DEV=/dev/disk/by-id/google-data
+if ! blkid "$DEV" >/dev/null 2>&1; then
+  mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard "$DEV"
+  FRESH_DISK=1
+fi
+mkdir -p "$DATADIR"
+UUID=$(blkid -s UUID -o value "$DEV")
+grep -q "$UUID" /etc/fstab || echo "UUID=$UUID $DATADIR ext4 discard,defaults,nofail 0 2" >> /etc/fstab
+mountpoint -q "$DATADIR" || mount "$DATADIR"
+if [ "$${FRESH_DISK:-0}" = 1 ]; then rm -rf "$DATADIR/lost+found"; fi
+
+# ---------- 2. packages: MySQL 8, security updates, Ops Agent ----------
+if ! command -v mysqld >/dev/null; then
+  apt-get update -q
+  apt-get install -yq mysql-server unattended-upgrades jq
+fi
+# automatic security patches (Ubuntu default, made explicit)
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
+if [ ! -x /opt/google-cloud-ops-agent/libexec/google_cloud_ops_agent_engine ]; then
+  curl -sSO https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh
+  bash add-google-cloud-ops-agent-repo.sh --also-install
+fi
+
+# ---------- 3. secrets -> files, 0400, readable by root only ----------
+install -d -m 0700 -o root -g root "$SECRETS_DIR"
+fetch() { # fetch <secret> <file>
+  umask 077
+  $GCLOUD secrets versions access latest --secret="$1" > "$SECRETS_DIR/$2.tmp"
+  mv "$SECRETS_DIR/$2.tmp" "$SECRETS_DIR/$2"
+  chmod 0400 "$SECRETS_DIR/$2"
+}
+fetch "${secret_admin}"   admin
+fetch "${secret_app_rw}"  app_rw
+fetch "${secret_app_ro}"  app_ro
+fetch "${secret_repl}"    repl
+fetch "${secret_monitor}" monitor
+
+# ---------- 4. server config ----------
+cat > /etc/mysql/mysql.conf.d/99-platform.cnf <<EOF
+[mysqld]
+bind-address              = 0.0.0.0
+mysqlx                    = OFF
+server-id                 = ${server_id}
+log_bin                   = binlog
+binlog_format             = ROW
+gtid_mode                 = ON
+enforce_gtid_consistency  = ON
+sync_binlog               = 1
+innodb_flush_log_at_trx_commit = 1
+binlog_expire_logs_seconds = 604800
+max_binlog_size           = 64M
+relay_log                 = relay-bin
+log_replica_updates       = ON
+skip_name_resolve         = ON
+innodb_buffer_pool_size   = 512M
+max_connections           = 200
+slow_query_log            = ON
+long_query_time           = 1
+# password policy from the variant (loose- so mysqld starts before the component exists)
+loose-validate_password.length            = ${pw_min_length}
+loose-validate_password.policy            = MEDIUM
+loose-validate_password.mixed_case_count  = 1
+loose-validate_password.number_count      = 1
+loose-validate_password.special_char_count = ${pw_special_count}
+EOF
+if [ "$ROLE" = replica ]; then
+  printf 'super_read_only = ON\nread_only = ON\n' >> /etc/mysql/mysql.conf.d/99-platform.cnf
+fi
+systemctl enable mysql
+systemctl restart mysql
+
+for _ in $(seq 1 60); do mysqladmin ping --silent && break; sleep 2; done
+
+q() { mysql --protocol=socket -uroot -N -e "$1"; }
+pw() { cat "$SECRETS_DIR/$1"; }
+
+# component + persisted policy (not replicated, so both nodes do it with binlog off)
+# The replica runs super_read_only, which also blocks INSTALL COMPONENT: lift it briefly.
+if ! q "SELECT 1 FROM mysql.component WHERE component_urn LIKE '%validate_password'" | grep -q 1; then
+  q "SET GLOBAL super_read_only = 0; SET sql_log_bin = 0;
+     INSTALL COMPONENT 'file://component_validate_password';"
+  if [ "$ROLE" = replica ]; then q "SET GLOBAL super_read_only = 1"; fi
+fi
+q "SET PERSIST validate_password.length = ${pw_min_length};
+   SET PERSIST validate_password.policy = 'MEDIUM';
+   SET PERSIST validate_password.mixed_case_count = 1;
+   SET PERSIST validate_password.number_count = 1;
+   SET PERSIST validate_password.special_char_count = ${pw_special_count};"
+
+# ---------- 5. roles (primary only; they replicate to the replica) ----------
+if [ "$ROLE" = primary ] && [ ! -f "$DATADIR/.platform-roles-done" ]; then
+  mysql --protocol=socket -uroot <<SQL
+CREATE DATABASE IF NOT EXISTS $DB CHARACTER SET utf8mb4;
+-- admin: schema owner, local/IAP use only, never used by the app
+CREATE USER IF NOT EXISTS 'admin'@'localhost' IDENTIFIED BY '$(pw admin)';
+GRANT ALL PRIVILEGES ON $DB.* TO 'admin'@'localhost' WITH GRANT OPTION;
+-- app_rw: DML (+DDL for the app's create_all at startup), from the app subnet only
+CREATE USER IF NOT EXISTS 'app_rw'@'${app_host}' IDENTIFIED BY '$(pw app_rw)' WITH MAX_USER_CONNECTIONS 150;
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON $DB.* TO 'app_rw'@'${app_host}';
+-- app_ro: read only, for reports and the replica
+CREATE USER IF NOT EXISTS 'app_ro'@'${app_host}' IDENTIFIED BY '$(pw app_ro)' WITH MAX_USER_CONNECTIONS 20;
+GRANT SELECT ON $DB.* TO 'app_ro'@'${app_host}';
+-- replication, from the db subnet only
+CREATE USER IF NOT EXISTS 'repl'@'${db_host}' IDENTIFIED BY '$(pw repl)';
+GRANT REPLICATION SLAVE ON *.* TO 'repl'@'${db_host}';
+-- Ops Agent metrics
+CREATE USER IF NOT EXISTS 'monitor'@'localhost' IDENTIFIED BY '$(pw monitor)' WITH MAX_USER_CONNECTIONS 3;
+GRANT PROCESS, REPLICATION CLIENT, SELECT ON *.* TO 'monitor'@'localhost';
+SQL
+  touch "$DATADIR/.platform-roles-done"
+fi
+
+# ---------- 6. replication (replica only, GTID auto-position) ----------
+if [ "$ROLE" = replica ] && [ "$(q "SELECT COUNT(*) FROM performance_schema.replication_connection_configuration")" = 0 ]; then
+  echo "waiting for primary ${primary_ip}"
+  for _ in $(seq 1 120); do
+    mysql -h "${primary_ip}" -urepl -p"$(pw repl)" -e 'SELECT 1' >/dev/null 2>&1 && break
+    sleep 10
+  done
+  mysql --protocol=socket -uroot <<SQL
+CHANGE REPLICATION SOURCE TO
+  SOURCE_HOST='${primary_ip}', SOURCE_PORT=3306,
+  SOURCE_USER='repl', SOURCE_PASSWORD='$(pw repl)',
+  SOURCE_AUTO_POSITION=1, GET_SOURCE_PUBLIC_KEY=1, SOURCE_CONNECT_RETRY=10;
+START REPLICA;
+SQL
+fi
+
+# ---------- 7. backups: full dump every 6 h, binlogs every 5 min ----------
+cat > /usr/local/bin/mysql-backup.sh <<'EOF'
+#!/bin/bash
+# mysql-backup.sh full|binlog. Acts only on the writable node (the current primary).
+set -euo pipefail
+MODE=$${1:-full}
+BUCKET=__BUCKET__
+DB=__DB__
+HOST=$(hostname -s)
+GCLOUD=/snap/bin/gcloud
+[ "$(mysql -uroot -N -e 'SELECT @@global.read_only')" = 0 ] || { echo "read-only node, skip"; exit 0; }
+if [ "$MODE" = full ]; then
+  TS=$(date -u +%Y%m%dT%H%M%SZ)
+  OUT=/var/tmp/$DB-$TS.sql.gz
+  mysqldump -uroot --single-transaction --routines --triggers --events \
+    --set-gtid-purged=OFF --databases "$DB" | gzip -6 > "$OUT"
+  $GCLOUD storage cp --quiet "$OUT" "gs://$BUCKET/backups/mysql/full/$TS.sql.gz"
+  rm -f "$OUT"
+  echo "full backup $TS uploaded"
+else
+  mysql -uroot -e 'FLUSH BINARY LOGS'
+  CURRENT=$(mysql -uroot -N -e 'SHOW BINARY LOG STATUS' 2>/dev/null | awk '{print $1}' || true)
+  [ -n "$CURRENT" ] || CURRENT=$(mysql -uroot -N -e 'SHOW MASTER STATUS' | awk '{print $1}')
+  mkdir -p /var/lib/mysql-backup
+  for f in /var/lib/mysql/binlog.[0-9]*; do
+    b=$(basename "$f")
+    [ "$b" = "$CURRENT" ] && continue
+    [ -f "/var/lib/mysql-backup/$b.done" ] && continue
+    $GCLOUD storage cp --quiet "$f" "gs://$BUCKET/backups/mysql/binlog/$HOST/$b"
+    touch "/var/lib/mysql-backup/$b.done"
+  done
+  echo "binlogs shipped, active=$CURRENT"
+fi
+EOF
+sed -i "s|__BUCKET__|$BUCKET|; s|__DB__|$DB|" /usr/local/bin/mysql-backup.sh
+chmod 0750 /usr/local/bin/mysql-backup.sh
+
+for mode in full binlog; do
+cat > /etc/systemd/system/mysql-backup-$mode.service <<EOF
+[Unit]
+Description=MySQL $mode backup to gs://$BUCKET/backups
+After=mysql.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mysql-backup.sh $mode
+Nice=10
+EOF
+done
+cat > /etc/systemd/system/mysql-backup-full.timer <<'EOF'
+[Unit]
+Description=Full logical backup every 6 hours
+[Timer]
+OnCalendar=*-*-* 00/6:10:00
+Persistent=true
+[Install]
+WantedBy=timers.target
+EOF
+cat > /etc/systemd/system/mysql-backup-binlog.timer <<'EOF'
+[Unit]
+Description=Ship closed binlogs every 5 minutes (RPO 15 min)
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now mysql-backup-full.timer mysql-backup-binlog.timer
+
+# ---------- 8. Ops Agent: host metrics, MySQL metrics, MySQL logs ----------
+cat > /etc/google-cloud-ops-agent/config.yaml <<EOF
+metrics:
+  receivers:
+    mysql:
+      type: mysql
+      endpoint: /var/run/mysqld/mysqld.sock
+      username: monitor
+      password: $(pw monitor)
+  service:
+    pipelines:
+      mysql:
+        receivers: [mysql]
+logging:
+  receivers:
+    mysql_error:
+      type: mysql_error
+    mysql_slow:
+      type: mysql_slow
+    platform_startup:
+      type: files
+      include_paths: [/var/log/platform-startup.log]
+  service:
+    pipelines:
+      mysql:
+        receivers: [mysql_error, mysql_slow, platform_startup]
+EOF
+chmod 0600 /etc/google-cloud-ops-agent/config.yaml
+systemctl restart google-cloud-ops-agent
+
+echo "== done $(date -Is)"

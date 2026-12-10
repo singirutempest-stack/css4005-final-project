@@ -1,0 +1,102 @@
+#!/bin/bash
+# ClickHouse analytics node for recipe-book. Rendered by Terraform, idempotent.
+set -euo pipefail
+exec > >(tee -a /var/log/platform-startup.log) 2>&1
+echo "== startup $(date -Is) clickhouse"
+export DEBIAN_FRONTEND=noninteractive
+DATADIR=/var/lib/clickhouse
+GCLOUD=/snap/bin/gcloud
+
+# ---------- data disk ----------
+DEV=/dev/disk/by-id/google-data
+if ! blkid "$DEV" >/dev/null 2>&1; then
+  mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard "$DEV"
+  FRESH_DISK=1
+fi
+mkdir -p "$DATADIR"
+UUID=$(blkid -s UUID -o value "$DEV")
+grep -q "$UUID" /etc/fstab || echo "UUID=$UUID $DATADIR ext4 discard,defaults,nofail 0 2" >> /etc/fstab
+mountpoint -q "$DATADIR" || mount "$DATADIR"
+if [ "$${FRESH_DISK:-0}" = 1 ]; then rm -rf "$DATADIR/lost+found"; fi
+
+# ---------- packages ----------
+if ! command -v clickhouse-server >/dev/null; then
+  apt-get update -q
+  apt-get install -yq apt-transport-https ca-certificates curl gnupg unattended-upgrades
+  curl -fsSL https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key | gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg
+  echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb lts main" > /etc/apt/sources.list.d/clickhouse.list
+  apt-get update -q
+  apt-get install -yq clickhouse-server clickhouse-client
+fi
+chown -R clickhouse:clickhouse "$DATADIR"
+if [ ! -x /opt/google-cloud-ops-agent/libexec/google_cloud_ops_agent_engine ]; then
+  curl -sSO https://dl.google.com/cloudagents/add-google-cloud-ops-agent-repo.sh
+  bash add-google-cloud-ops-agent-repo.sh --also-install
+fi
+
+# ---------- secrets -> password hashes (plain text never written to disk) ----------
+APP_SHA=$($GCLOUD secrets versions access latest --secret="${secret_app}" | tr -d '\n' | sha256sum | cut -d' ' -f1)
+ADMIN_PW=$($GCLOUD secrets versions access latest --secret="${secret_admin}")
+ADMIN_SHA=$(printf '%s' "$ADMIN_PW" | sha256sum | cut -d' ' -f1)
+
+# ---------- config ----------
+cat > /etc/clickhouse-server/config.d/platform.xml <<'EOF'
+<clickhouse>
+  <listen_host>0.0.0.0</listen_host>
+  <http_port>8123</http_port>
+  <tcp_port>9000</tcp_port>
+  <!-- small VM: keep memory in check -->
+  <max_server_memory_usage_to_ram_ratio>0.7</max_server_memory_usage_to_ram_ratio>
+  <mark_cache_size>268435456</mark_cache_size>
+  <logger><level>information</level></logger>
+</clickhouse>
+EOF
+umask 077
+cat > /etc/clickhouse-server/users.d/platform.xml <<EOF
+<clickhouse>
+  <users>
+    <!-- built-in default user: localhost only -->
+    <default>
+      <networks replace="replace"><ip>127.0.0.1</ip><ip>::1</ip></networks>
+    </default>
+    <!-- admin: SQL access management, localhost only (use over IAP SSH) -->
+    <admin>
+      <password_sha256_hex>$ADMIN_SHA</password_sha256_hex>
+      <networks><ip>127.0.0.1</ip><ip>::1</ip></networks>
+      <access_management>1</access_management>
+      <profile>default</profile><quota>default</quota>
+    </admin>
+    <!-- analytics: the app, from the private network, one database only -->
+    <analytics>
+      <password_sha256_hex>$APP_SHA</password_sha256_hex>
+      <networks><ip>10.0.0.0/8</ip></networks>
+      <allow_databases><database>${database}</database></allow_databases>
+      <profile>default</profile><quota>default</quota>
+    </analytics>
+  </users>
+</clickhouse>
+EOF
+chown clickhouse:clickhouse /etc/clickhouse-server/users.d/platform.xml /etc/clickhouse-server/config.d/platform.xml
+chmod 0440 /etc/clickhouse-server/users.d/platform.xml
+umask 022
+
+systemctl enable clickhouse-server
+systemctl restart clickhouse-server
+for _ in $(seq 1 60); do clickhouse-client -q 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+clickhouse-client -q "CREATE DATABASE IF NOT EXISTS ${database}"
+clickhouse-client -q "CREATE TABLE IF NOT EXISTS ${database}.events (ts DateTime64(3, 'UTC'), action LowCardinality(String), item_id UInt64, owner String) ENGINE = MergeTree ORDER BY (ts, action) TTL toDateTime(ts) + INTERVAL 180 DAY"
+
+# ---------- Ops Agent: ClickHouse logs ----------
+cat > /etc/google-cloud-ops-agent/config.yaml <<'EOF'
+logging:
+  receivers:
+    clickhouse:
+      type: files
+      include_paths: [/var/log/clickhouse-server/clickhouse-server.log, /var/log/clickhouse-server/clickhouse-server.err.log, /var/log/platform-startup.log]
+  service:
+    pipelines:
+      clickhouse:
+        receivers: [clickhouse]
+EOF
+systemctl restart google-cloud-ops-agent
+echo "== done $(date -Is)"

@@ -1,0 +1,31 @@
+# Manual rollback: previous revision, or a given one from `kubectl rollout history`.
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "Revision number (empty = previous)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_CI_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - env:
+          REV: ${{ inputs.revision }}
+        run: |
+          [[ -z "$REV" || "$REV" =~ ^[0-9]+$ ]] || { echo "revision must be a number"; exit 2; }
+          gcloud compute ssh "${{ vars.K3S_SERVER }}" --zone "${{ vars.K3S_ZONE }}" --tunnel-through-iap --quiet \
+            --command "sudo bash ~/release/deploy/deploy.sh rollback $REV"

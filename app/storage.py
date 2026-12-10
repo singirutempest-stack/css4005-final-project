@@ -38,6 +38,12 @@ class S3Storage:
     def get(self, key: str) -> bytes:
         return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
 
+    def signed_url(self, key: str, ttl: int, filename: str | None = None) -> str:
+        params = {"Bucket": self.bucket, "Key": key}
+        if filename:
+            params["ResponseContentDisposition"] = f'attachment; filename="{filename}"'
+        return self.client.generate_presigned_url("get_object", Params=params, ExpiresIn=ttl)
+
     def check(self) -> bool:
         try:
             self.client.head_bucket(Bucket=self.bucket)
@@ -51,6 +57,29 @@ class GCSStorage:
         from google.cloud import storage
 
         self.bucket = storage.Client().bucket(bucket)
+
+    def signed_url(self, key: str, ttl: int, filename: str | None = None) -> str:
+        """V4 signed URL. On a VM there is no private key, so signing goes through
+        the IAM signBlob API with the node service account (needs
+        roles/iam.serviceAccountTokenCreator on itself)."""
+        from datetime import timedelta
+
+        import google.auth
+        import google.auth.transport.requests
+
+        creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        creds.refresh(google.auth.transport.requests.Request())
+        kwargs = {}
+        if getattr(creds, "service_account_email", None):
+            kwargs = {"service_account_email": creds.service_account_email, "access_token": creds.token}
+        disposition = f'attachment; filename="{filename}"' if filename else None
+        return self.bucket.blob(key).generate_signed_url(
+            version="v4",
+            expiration=timedelta(seconds=ttl),
+            method="GET",
+            response_disposition=disposition,
+            **kwargs,
+        )
 
     def put(self, key: str, data: bytes, content_type: str) -> None:
         self.bucket.blob(key).upload_from_string(data, content_type=content_type)
