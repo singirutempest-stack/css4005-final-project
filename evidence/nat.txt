@@ -1,0 +1,25 @@
+== gcloud compute routers nats describe ci-daulet-tokhtarov-8413-nat --router ci-daulet-tokhtarov-8413-router --region europe-west1
+autoNetworkTier: PREMIUM
+effectiveTcpTimeWaitTimeoutSec: 120
+enableEndpointIndependentMapping: false
+endpointTypes:
+- ENDPOINT_TYPE_VM
+icmpIdleTimeoutSec: 30
+logConfig:
+  enable: true
+  filter: ERRORS_ONLY
+name: ci-daulet-tokhtarov-8413-nat
+natIpAllocateOption: AUTO_ONLY
+sourceSubnetworkIpRangesToNat: LIST_OF_SUBNETWORKS
+subnetworks:
+- name: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/regions/europe-west1/subnetworks/ci-daulet-tokhtarov-8413-db
+  sourceIpRangesToNat:
+  - ALL_IP_RANGES
+- name: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/regions/europe-west1/subnetworks/ci-daulet-tokhtarov-8413-app
+  sourceIpRangesToNat:
+  - ALL_IP_RANGES
+tcpEstablishedIdleTimeoutSec: 1200
+tcpTimeWaitTimeoutSec: 120
+tcpTransitoryIdleTimeoutSec: 30
+type: PUBLIC
+udpIdleTimeoutSec: 30

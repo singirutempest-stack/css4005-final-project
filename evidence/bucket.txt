@@ -1,0 +1,43 @@
+== gcloud storage buckets describe gs://ci-daulet-tokhtarov-8413-files --format=yaml
+creation_time: 2026-12-10T20:12:41+0000
+default_storage_class: STANDARD
+generation: 1796933560986960154
+labels:
+  goog-terraform-provisioned: 'true'
+  managed: terraform
+  owner: daulet-tokhtarov
+  project: ci-daulet-tokhtarov-8413
+lifecycle_config:
+  rule:
+  - action:
+      type: Delete
+    condition:
+      daysSinceNoncurrentTime: 7
+      isLive: false
+  - action:
+      storageClass: NEARLINE
+      type: SetStorageClass
+    condition:
+      age: 30
+      matchesPrefix:
+      - items/
+      matchesStorageClass:
+      - STANDARD
+  - action:
+      type: Delete
+    condition:
+      age: 30
+      matchesPrefix:
+      - backups/
+location: EUROPE-WEST1
+location_type: region
+metageneration: 5
+name: ci-daulet-tokhtarov-8413-files
+public_access_prevention: enforced
+soft_delete_policy:
+  effectiveTime: '2026-12-10T20:12:41.455000+00:00'
+  retentionDurationSeconds: '604800'
+storage_url: gs://ci-daulet-tokhtarov-8413-files/
+uniform_bucket_level_access: true
+update_time: 2026-12-10T20:13:31+0000
+versioning_enabled: true

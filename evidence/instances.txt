@@ -1,0 +1,56 @@
+== gcloud compute instances list --filter=labels.project=ci-daulet-tokhtarov-8413 --format=table(name,zone.basename(),machineType.basename(),networkInterfaces[0].networkIP,networkInterfaces[0].accessConfigs[0].natIP,scheduling.provisioningModel,status)
+NAME: ci-daulet-tokhtarov-8413-agent-lr1n
+ZONE: europe-west1-b
+MACHINE_TYPE: n1-standard-1
+NETWORK_IP: 10.158.16.6
+NAT_IP: 
+PROVISIONING_MODEL: SPOT
+STATUS: RUNNING
+
+NAME: ci-daulet-tokhtarov-8413-clickhouse
+ZONE: europe-west1-b
+MACHINE_TYPE: e2-small
+NETWORK_IP: 10.158.32.2
+NAT_IP: 
+PROVISIONING_MODEL: STANDARD
+STATUS: RUNNING
+
+NAME: ci-daulet-tokhtarov-8413-k3s-server
+ZONE: europe-west1-b
+MACHINE_TYPE: e2-small
+NETWORK_IP: 10.158.16.2
+NAT_IP: 
+PROVISIONING_MODEL: STANDARD
+STATUS: RUNNING
+
+NAME: ci-daulet-tokhtarov-8413-mysql-primary
+ZONE: europe-west1-b
+MACHINE_TYPE: e2-small
+NETWORK_IP: 10.158.32.4
+NAT_IP: 
+PROVISIONING_MODEL: STANDARD
+STATUS: RUNNING
+
+NAME: ci-daulet-tokhtarov-8413-probe
+ZONE: europe-west1-b
+MACHINE_TYPE: e2-micro
+NETWORK_IP: 10.158.0.2
+NAT_IP: 
+PROVISIONING_MODEL: STANDARD
+STATUS: STOPPING
+
+NAME: ci-daulet-tokhtarov-8413-agent-nbjt
+ZONE: europe-west1-c
+MACHINE_TYPE: n1-standard-1
+NETWORK_IP: 10.158.16.5
+NAT_IP: 
+PROVISIONING_MODEL: SPOT
+STATUS: RUNNING
+
+NAME: ci-daulet-tokhtarov-8413-mysql-replica
+ZONE: europe-west1-c
+MACHINE_TYPE: e2-small
+NETWORK_IP: 10.158.32.3
+NAT_IP: 
+PROVISIONING_MODEL: STANDARD
+STATUS: RUNNING

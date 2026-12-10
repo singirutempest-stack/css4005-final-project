@@ -1,0 +1,10 @@
+== kc -n recipe get pods -o wide
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+NAME                           READY   STATUS    RESTARTS   AGE     IP          NODE                                  NOMINATED NODE   READINESS GATES
+recipe-book-847fbcccc5-gqgr9   1/1     Running   0          5m21s   10.42.0.8   ci-daulet-tokhtarov-8413-agent-lr1n   <none>           <none>
+recipe-book-847fbcccc5-m28gz   1/1     Running   0          5m42s   10.42.1.7   ci-daulet-tokhtarov-8413-agent-nbjt   <none>           <none>

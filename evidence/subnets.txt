@@ -1,0 +1,15 @@
+== gcloud compute networks subnets list --filter=network~ci-daulet-tokhtarov-8413-vpc --format=table(name,region.basename(),ipCidrRange,privateIpGoogleAccess)
+NAME: ci-daulet-tokhtarov-8413-app
+REGION: europe-west1
+RANGE: 10.158.16.0/20
+PRIVATE_IP_GOOGLE_ACCESS: True
+
+NAME: ci-daulet-tokhtarov-8413-db
+REGION: europe-west1
+RANGE: 10.158.32.0/20
+PRIVATE_IP_GOOGLE_ACCESS: True
+
+NAME: ci-daulet-tokhtarov-8413-public
+REGION: europe-west1
+RANGE: 10.158.0.0/20
+PRIVATE_IP_GOOGLE_ACCESS: True

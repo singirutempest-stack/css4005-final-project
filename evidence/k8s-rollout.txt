@@ -1,0 +1,13 @@
+== kc -n recipe rollout history deployment/recipe-book
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+deployment.apps/recipe-book 
+REVISION  CHANGE-CAUSE
+2         deploy 3a6d8f98e0977f6b505c2df431ddc33744294f3a
+3         deploy a8842f9b320f90efbde95338f0fa7caec04ffc72
+4         deploy cd1dd16771225858832f940114469be39f2ed1aa
+

@@ -1,0 +1,21 @@
+== gcloud compute disks list --filter=labels.project=ci-daulet-tokhtarov-8413 --format=table(name,zone.basename(),type.basename(),sizeGb,diskEncryptionKey.kmsKeyName.yesno(yes=CMEK,no=Google-managed),resourcePolicies.basename())
+NAME: ci-daulet-tokhtarov-8413-clickhouse-data
+ZONE: europe-west1-b
+TYPE: pd-balanced
+SIZE_GB: 10
+KMS_KEY_NAME: Google-managed
+RESOURCE_POLICIES: ['ci-daulet-tokhtarov-8413-db-snapshots']
+
+NAME: ci-daulet-tokhtarov-8413-mysql-primary-data
+ZONE: europe-west1-b
+TYPE: pd-balanced
+SIZE_GB: 20
+KMS_KEY_NAME: Google-managed
+RESOURCE_POLICIES: ['ci-daulet-tokhtarov-8413-db-snapshots']
+
+NAME: ci-daulet-tokhtarov-8413-mysql-replica-data
+ZONE: europe-west1-c
+TYPE: pd-balanced
+SIZE_GB: 20
+KMS_KEY_NAME: Google-managed
+RESOURCE_POLICIES: ['ci-daulet-tokhtarov-8413-db-snapshots']

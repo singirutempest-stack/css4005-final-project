@@ -1,0 +1,12 @@
+== gcloud iam service-accounts list --filter=email~ci-daulet-tokhtarov-8413
+DISPLAY NAME: GitHub Actions via Workload Identity Federation
+EMAIL: ci-daulet-tokhtarov-8413-ci@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+DISABLED: False
+
+DISPLAY NAME: k3s nodes (server + agents)
+EMAIL: ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+DISABLED: False
+
+DISPLAY NAME: MySQL and ClickHouse VMs
+EMAIL: ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+DISABLED: False

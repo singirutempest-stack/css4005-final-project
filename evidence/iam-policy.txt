@@ -1,0 +1,21 @@
+== gcloud projects get-iam-policy project-d5a05d9a-2686-4d39-84a --flatten=bindings[].members --filter=bindings.members~ci-daulet-tokhtarov-8413 --format=table(bindings.role,bindings.members)
+ROLE: roles/compute.osAdminLogin
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-ci@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/compute.viewer
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-ci@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/iap.tunnelResourceAccessor
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-ci@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/logging.logWriter
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/logging.logWriter
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/monitoring.metricWriter
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+
+ROLE: roles/monitoring.metricWriter
+MEMBERS: serviceAccount:ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com

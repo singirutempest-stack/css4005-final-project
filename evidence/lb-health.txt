@@ -1,0 +1,14 @@
+== gcloud compute backend-services get-health ci-daulet-tokhtarov-8413-app --global
+---
+backend: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/regions/europe-west1/instanceGroups/ci-daulet-tokhtarov-8413-agents
+status:
+  healthStatus:
+  - healthState: HEALTHY
+    instance: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-agent-lr1n
+    ipAddress: 10.158.16.6
+    port: 30080
+  - healthState: HEALTHY
+    instance: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-c/instances/ci-daulet-tokhtarov-8413-agent-nbjt
+    ipAddress: 10.158.16.5
+    port: 30080
+  kind: compute#backendServiceGroupHealth

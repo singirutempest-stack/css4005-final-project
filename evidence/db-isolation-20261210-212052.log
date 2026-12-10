@@ -1,0 +1,211 @@
+MySQL primary private IP: 10.158.32.4 (no public IP exists)
+accessConfigs: none (no external IP)
+
+== 1. internet -> 10.158.32.4:3306
+unreachable (expected)
+
+== 2. public tier -> 10.158.32.4:3306
+Created [https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/zones/europe-west1-b/instances/ci-daulet-tokhtarov-8413-probe].
+PROBE: blocked (expected)
+
+== 3. app tier (k3s server) -> 10.158.32.4:3306
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+open (expected)
+
+== firewall rules and policy
+NAME: ci-daulet-tokhtarov-8413-allow-app-to-db
+DIRECTION: INGRESS
+PRIORITY: 1000
+SOURCE_RANGES: 
+SOURCE_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+TARGET_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+ALLOW: tcp:3306,tcp:8123
+DENY: 
+
+NAME: ci-daulet-tokhtarov-8413-allow-db-replication
+DIRECTION: INGRESS
+PRIORITY: 1000
+SOURCE_RANGES: 
+SOURCE_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+TARGET_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-db@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+ALLOW: tcp:3306
+DENY: 
+
+NAME: ci-daulet-tokhtarov-8413-allow-iap-ssh
+DIRECTION: INGRESS
+PRIORITY: 1000
+SOURCE_RANGES: 35.235.240.0/20
+SOURCE_SERVICE_ACCOUNTS: 
+TARGET_SERVICE_ACCOUNTS: 
+ALLOW: tcp:22
+DENY: 
+
+NAME: ci-daulet-tokhtarov-8413-allow-k3s-internal
+DIRECTION: INGRESS
+PRIORITY: 1000
+SOURCE_RANGES: 
+SOURCE_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+TARGET_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+ALLOW: tcp:6443,tcp:10250,tcp:30080,udp:8472
+DENY: 
+
+NAME: ci-daulet-tokhtarov-8413-allow-lb-to-app
+DIRECTION: INGRESS
+PRIORITY: 1000
+SOURCE_RANGES: 130.211.0.0/22,35.191.0.0/16
+SOURCE_SERVICE_ACCOUNTS: 
+TARGET_SERVICE_ACCOUNTS: ci-daulet-tokhtarov-8413-node@project-d5a05d9a-2686-4d39-84a.iam.gserviceaccount.com
+ALLOW: tcp:30080,tcp:10250
+DENY: 
+
+NAME: ci-daulet-tokhtarov-8413-deny-all-ingress
+DIRECTION: INGRESS
+PRIORITY: 65000
+SOURCE_RANGES: 0.0.0.0/0
+SOURCE_SERVICE_ACCOUNTS: 
+TARGET_SERVICE_ACCOUNTS: 
+ALLOW: 
+DENY: all
+---
+associations:
+- attachmentTarget: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/global/networks/ci-daulet-tokhtarov-8413-vpc
+  name: ci-daulet-tokhtarov-8413-db-guard
+  priority: 1000
+creationTimestamp: '2026-12-10T12:12:33.152-08:00'
+description: 'Second layer for the db tier: deny everything except app->db, db<->db
+  and IAP SSH'
+fingerprint: glawQWXM-bc=
+id: '8056907511274846558'
+kind: compute#firewallPolicy
+name: ci-daulet-tokhtarov-8413-db-guard
+policySource: USER_DEFINED
+ruleTupleCount: 24
+rules:
+- action: goto_next
+  description: ''
+  direction: INGRESS
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.158.32.0/20
+    layer4Configs:
+    - ipProtocol: tcp
+      ports:
+      - '3306'
+      - '8123'
+    srcIpRanges:
+    - 10.158.16.0/20
+  priority: 1000
+  ruleName: app-to-db
+  ruleTupleCount: 5
+  targetType: INSTANCES
+- action: goto_next
+  description: ''
+  direction: INGRESS
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.158.32.0/20
+    layer4Configs:
+    - ipProtocol: tcp
+      ports:
+      - '3306'
+    srcIpRanges:
+    - 10.158.32.0/20
+  priority: 1010
+  ruleName: db-to-db
+  ruleTupleCount: 4
+  targetType: INSTANCES
+- action: goto_next
+  description: ''
+  direction: INGRESS
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.158.32.0/20
+    layer4Configs:
+    - ipProtocol: tcp
+      ports:
+      - '22'
+    srcIpRanges:
+    - 35.235.240.0/20
+  priority: 1020
+  ruleName: iap-ssh
+  ruleTupleCount: 4
+  targetType: INSTANCES
+- action: deny
+  description: ''
+  direction: INGRESS
+  enableLogging: true
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 10.158.32.0/20
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - 0.0.0.0/0
+  priority: 2000
+  ruleName: deny-all-to-db
+  ruleTupleCount: 3
+  targetType: INSTANCES
+- action: goto_next
+  description: default egress rule
+  direction: EGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - ::/0
+    layer4Configs:
+    - ipProtocol: all
+  priority: 2147483644
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default ingress rule
+  direction: INGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - ::/0
+  priority: 2147483645
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default egress rule
+  direction: EGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    destIpRanges:
+    - 0.0.0.0/0
+    layer4Configs:
+    - ipProtocol: all
+  priority: 2147483646
+  ruleTupleCount: 2
+  targetType: INSTANCES
+- action: goto_next
+  description: default ingress rule
+  direction: INGRESS
+  enableLogging: false
+  kind: compute#firewallPolicyRule
+  match:
+    layer4Configs:
+    - ipProtocol: all
+    srcIpRanges:
+    - 0.0.0.0/0
+  priority: 2147483647
+  ruleTupleCount: 2
+  targetType: INSTANCES
+selfLink: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/global/firewallPolicies/ci-daulet-tokhtarov-8413-db-guard
+selfLinkWithId: https://www.googleapis.com/compute/v1/projects/project-d5a05d9a-2686-4d39-84a/global/firewallPolicies/8056907511274846558
+log: /home/singirutempest/repo/evidence/db-isolation-20261210-212052.log

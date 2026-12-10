@@ -1,0 +1,33 @@
+== on ci-daulet-tokhtarov-8413-mysql-primary sudo mysql -e "SELECT user,host FROM mysql.user; SHOW GRANTS FOR 'app_rw'@'10.158.16.0/255.255.240.0'; SHOW GRANTS FOR 'app_ro'@'10.158.16.0/255.255.240.0'; SHOW VARIABLES LIKE 'validate_password%';"
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+user	host
+app_ro	10.158.16.0/255.255.240.0
+app_rw	10.158.16.0/255.255.240.0
+repl	10.158.32.0/255.255.240.0
+admin	localhost
+debian-sys-maint	localhost
+monitor	localhost
+mysql.infoschema	localhost
+mysql.session	localhost
+mysql.sys	localhost
+root	localhost
+Grants for app_rw@10.158.16.0/255.255.240.0
+GRANT USAGE ON *.* TO `app_rw`@`10.158.16.0/255.255.240.0`
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, INDEX, ALTER ON `recipes`.* TO `app_rw`@`10.158.16.0/255.255.240.0`
+Grants for app_ro@10.158.16.0/255.255.240.0
+GRANT USAGE ON *.* TO `app_ro`@`10.158.16.0/255.255.240.0`
+GRANT SELECT ON `recipes`.* TO `app_ro`@`10.158.16.0/255.255.240.0`
+Variable_name	Value
+validate_password.changed_characters_percentage	0
+validate_password.check_user_name	ON
+validate_password.dictionary_file	
+validate_password.length	14
+validate_password.mixed_case_count	1
+validate_password.number_count	1
+validate_password.policy	MEDIUM
+validate_password.special_char_count	0

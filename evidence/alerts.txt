@@ -1,0 +1,15 @@
+== gcloud alpha monitoring policies list --filter=displayName~ci-daulet-tokhtarov-8413 --format=table(displayName,enabled)
+DISPLAY_NAME: ci-daulet-tokhtarov-8413 disk > 80%
+ENABLED: True
+
+DISPLAY_NAME: ci-daulet-tokhtarov-8413 VM CPU > 80%
+ENABLED: True
+
+DISPLAY_NAME: ci-daulet-tokhtarov-8413 site unreachable
+ENABLED: True
+
+DISPLAY_NAME: ci-daulet-tokhtarov-8413 LB 5xx > 10/min
+ENABLED: True
+
+DISPLAY_NAME: ci-daulet-tokhtarov-8413 LB p95 latency > 1s
+ENABLED: True

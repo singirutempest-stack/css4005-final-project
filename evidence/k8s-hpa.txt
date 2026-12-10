@@ -1,0 +1,9 @@
+== kc -n recipe get hpa
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+NAME          REFERENCE                TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+recipe-book   Deployment/recipe-book   cpu: 6%/60%   2         8         2          28m

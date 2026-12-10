@@ -1,0 +1,2 @@
+== gcloud compute snapshots list --filter=labels.project=ci-daulet-tokhtarov-8413 --format=table(name,sourceDisk.basename(),creationTimestamp,diskSizeGb,storageBytes)
+WARNING: The following filter keys were not present in any resource : labels.project

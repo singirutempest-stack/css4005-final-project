@@ -1,0 +1,24 @@
+== gcloud compute routes list --filter=network~ci-daulet-tokhtarov-8413-vpc
+NAME: default-route-2f0ff9bbba25d3ba
+NETWORK: ci-daulet-tokhtarov-8413-vpc
+DEST_RANGE: 0.0.0.0/0
+NEXT_HOP: default-internet-gateway
+PRIORITY: 1000
+
+NAME: default-route-r-389dfed7f6b2a2a4
+NETWORK: ci-daulet-tokhtarov-8413-vpc
+DEST_RANGE: 10.158.16.0/20
+NEXT_HOP: ci-daulet-tokhtarov-8413-vpc
+PRIORITY: 0
+
+NAME: default-route-r-bfe71d765aaf2c29
+NETWORK: ci-daulet-tokhtarov-8413-vpc
+DEST_RANGE: 10.158.0.0/20
+NEXT_HOP: ci-daulet-tokhtarov-8413-vpc
+PRIORITY: 0
+
+NAME: default-route-r-ff9a2e631a768210
+NETWORK: ci-daulet-tokhtarov-8413-vpc
+DEST_RANGE: 10.158.32.0/20
+NEXT_HOP: ci-daulet-tokhtarov-8413-vpc
+PRIORITY: 0

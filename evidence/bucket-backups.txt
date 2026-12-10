@@ -1,0 +1,22 @@
+== gcloud storage ls -l -r gs://ci-daulet-tokhtarov-8413-files/backups/
+gs://ci-daulet-tokhtarov-8413-files/backups/:
+
+gs://ci-daulet-tokhtarov-8413-files/backups/mysql/:
+
+gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/:
+
+gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/:
+       180  2026-12-10T21:00:33Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000001
+       404  2026-12-10T21:00:35Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000002
+       180  2026-12-10T21:00:37Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000003
+      3551  2026-12-10T21:00:39Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000004
+       220  2026-12-10T21:05:04Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000005
+       241  2026-12-10T21:05:06Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000006
+       679  2026-12-10T21:10:07Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000007
+       241  2026-12-10T21:13:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000008
+       241  2026-12-10T21:15:22Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000009
+       201  2026-12-10T20:50:09Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/binlog/ci-daulet-tokhtarov-8413-mysql-primary/binlog.000010
+
+gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/:
+       881  2026-12-10T21:13:03Z  gs://ci-daulet-tokhtarov-8413-files/backups/mysql/full/20261210T211301Z.sql.gz
+TOTAL: 11 objects, 7019 bytes (6.85kiB)

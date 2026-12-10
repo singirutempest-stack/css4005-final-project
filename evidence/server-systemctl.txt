@@ -1,0 +1,45 @@
+== on ci-daulet-tokhtarov-8413-k3s-server sudo systemctl status k3s --no-pager | head -15; sudo ss -tulpn
+Using private SSH key [/home/singirutempest/.ssh/google_compute_engine] to log in.
+WARNING: 
+
+To increase the performance of the tunnel, consider installing NumPy. For instructions,
+please see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth
+
+● k3s.service - Lightweight Kubernetes
+     Loaded: loaded (/etc/systemd/system/k3s.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 20:36:17 UTC; 38min ago
+       Docs: https://k3s.io
+   Main PID: 6818 (k3s-server)
+      Tasks: 56
+     Memory: 585.9M (peak: 793.2M)
+        CPU: 5min 25.434s
+     CGroup: /system.slice/k3s.service
+             ├─6818 "/usr/local/bin/k3s server"
+             ├─7029 "containerd "
+             ├─8031 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id ff0513202a15dbab75da4a9f8389b97f56542a96fa590571d54499641ecc27e7 -address /run/k3s/containerd/containerd.sock
+             └─8464 /var/lib/rancher/k3s/data/4822131af1c18021a4c9c52f453096f87b4e9f88dc34c0aa8af4f7a6771aab49/bin/containerd-shim-runc-v2 -namespace k8s.io -id 9a796f753ca23da3a31a74d617be4594107d90018c3f8a87dc5c22835dc5a0c1 -address /run/k3s/containerd/containerd.sock
+
+Dec 10 21:09:04 ci-daulet-tokhtarov-8413-k3s-server k3s[6818]: I1210 21:09:04.922232    6818 range_allocator.go:247] "Successfully synced" key="ci-daulet-tokhtarov-8413-agent-lr1n"
+Netid State  Recv-Q Send-Q    Local Address:Port  Peer Address:PortProcess                                                 
+udp   UNCONN 0      0            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=16))              
+udp   UNCONN 0      0         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=14))              
+udp   UNCONN 0      0      10.158.16.2%ens4:68         0.0.0.0:*    users:(("systemd-network",pid=553,fd=21))              
+udp   UNCONN 0      0               0.0.0.0:8472       0.0.0.0:*                                                           
+udp   UNCONN 0      0             127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=980,fd=5))                       
+udp   UNCONN 0      0                 [::1]:323           [::]:*    users:(("chronyd",pid=980,fd=6))                       
+tcp   LISTEN 0      4096          127.0.0.1:10010      0.0.0.0:*    users:(("containerd",pid=7029,fd=15))                  
+tcp   LISTEN 0      4096            0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1079,fd=3),("systemd",pid=1,fd=156))
+tcp   LISTEN 0      4096         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=17))              
+tcp   LISTEN 0      128             0.0.0.0:20202      0.0.0.0:*    users:(("fluent-bit",pid=7380,fd=147))                 
+tcp   LISTEN 0      4096      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=375,fd=15))              
+tcp   LISTEN 0      4096          127.0.0.1:6444       0.0.0.0:*    users:(("k3s-server",pid=6818,fd=29))                  
+tcp   LISTEN 0      4096          127.0.0.1:10258      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=218))                 
+tcp   LISTEN 0      4096          127.0.0.1:10259      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=231))                 
+tcp   LISTEN 0      4096          127.0.0.1:10256      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=196))                 
+tcp   LISTEN 0      4096          127.0.0.1:10257      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=157))                 
+tcp   LISTEN 0      4096          127.0.0.1:10248      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=180))                 
+tcp   LISTEN 0      4096          127.0.0.1:10249      0.0.0.0:*    users:(("k3s-server",pid=6818,fd=197))                 
+tcp   LISTEN 0      4096               [::]:22            [::]:*    users:(("sshd",pid=1079,fd=4),("systemd",pid=1,fd=157))
+tcp   LISTEN 0      4096                  *:10250            *:*    users:(("k3s-server",pid=6818,fd=189))                 
+tcp   LISTEN 0      4096                  *:6443             *:*    users:(("k3s-server",pid=6818,fd=14))                  
+tcp   LISTEN 0      4096                  *:20201            *:*    users:(("otelopscol",pid=7377,fd=4))                   
